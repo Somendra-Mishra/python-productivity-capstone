@@ -244,104 +244,50 @@ figcaption {
 }
 .flow-arrow { text-align: center; color: #444444; font-size: 8pt; line-height: 1; margin: 1.1mm 0; }
 .chart-note { font-size: 8.6pt; color: #666666; text-align: center; margin-top: -2mm; margin-bottom: 4mm; }
-.cover {
-  height: 252mm;
-  background: linear-gradient(145deg, #101010 0%, #1a1a1a 55%, #333333 100%);
-  color: #ffffff;
-  padding: 18mm 17mm 14mm;
+.cover-simple {
+  height: 255mm;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  padding: 10mm 4mm;
   page-break-after: always;
-  position: relative;
-  overflow: hidden;
 }
-.cover:after {
-  content: "";
-  position: absolute;
-  right: -28mm;
-  top: 70mm;
-  width: 90mm;
-  height: 90mm;
-  border: 1.2pt solid rgba(255,255,255,0.14);
-  border-radius: 50%;
-}
-.cover:before {
-  content: "";
-  position: absolute;
-  right: -10mm;
-  top: 92mm;
-  width: 54mm;
-  height: 54mm;
-  border: 1.2pt solid rgba(255,255,255,0.10);
-  border-radius: 50%;
-}
-.cover-top { position: relative; z-index: 2; }
-.cover-eyebrow {
+.cs-top { text-align: center; }
+.cs-kicker {
   font-size: 9pt;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #d0d0d0;
+  color: #555555;
   font-weight: 700;
 }
-.cover-rule { width: 34mm; height: 1.4pt; background: #d0d0d0; margin-top: 4mm; }
-.cover-main { position: relative; z-index: 2; margin-top: 8mm; }
-.cover-kicker {
-  font-size: 9.5pt;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #c8c8c8;
-  margin-bottom: 5mm;
-}
-.cover h1 {
-  color: #ffffff;
-  font-size: 31pt;
-  line-height: 1.1;
+.cs-rule { width: 40mm; height: 1.2pt; background: #444444; margin: 4mm auto 0; }
+.cs-middle { text-align: center; margin-top: 4mm; }
+.cs-middle h1 {
+  font-size: 29pt;
+  line-height: 1.16;
   margin: 0 0 5mm;
   border: 0;
-  letter-spacing: -0.01em;
+  color: #111111;
 }
-.cover-sub {
-  font-size: 12.2pt;
+.cs-sub {
+  font-size: 11.8pt;
   line-height: 1.5;
-  color: #e0e0e0;
-  max-width: 138mm;
+  color: #444444;
+  max-width: 132mm;
+  margin: 0 auto;
 }
-.cover-card {
-  position: relative;
-  z-index: 2;
-  background: rgba(255,255,255,0.09);
-  border: 0.8pt solid rgba(255,255,255,0.22);
-  border-left: 3pt solid #d0d0d0;
-  padding: 6mm 7mm;
-  max-width: 126mm;
-}
-.cover-card-title {
-  font-size: 7.8pt;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #c8c8c8;
-  margin-bottom: 2mm;
-}
-.cover-name { font-size: 16pt; font-weight: 700; color: #ffffff; }
-.cover-meta { font-size: 9.4pt; color: #e0e0e0; margin-top: 1mm; }
-.cover-bottom {
-  position: relative;
-  z-index: 2;
-  border-top: 0.8pt solid rgba(255,255,255,0.22);
+.cs-details { width: 124mm; margin: 0 auto; }
+.cs-details table { width: 100%; margin: 0; font-size: 10.4pt; }
+.cs-details td { border: 0; padding: 1.7mm 0; vertical-align: top; }
+.cs-details tbody tr:nth-child(even) td { background: transparent; }
+.cs-details td:first-child { width: 38mm; color: #666666; }
+.cs-details td:last-child { color: #111111; }
+.cs-bottom {
+  text-align: center;
+  font-size: 9.4pt;
+  color: #555555;
+  border-top: 0.8pt solid #bbbbbb;
   padding-top: 4mm;
-  font-size: 8.6pt;
-  color: #d8d8d8;
-  display: flex;
-  justify-content: space-between;
-  gap: 8mm;
-}
-.cover-bottom > div:first-child { white-space: nowrap; }
-.cover-url {
-  font-family: Consolas, "Courier New", monospace;
-  font-size: 7pt;
-  color: #d0d0d0;
-  white-space: nowrap;
 }
 .keep { page-break-inside: avoid; }
 .small { font-size: 8.6pt; color: #666666; }
@@ -350,115 +296,36 @@ figcaption {
 </head>
 <body>
 
-<div class="cover">
-  <div class="cover-top">
-    <div class="cover-eyebrow">Capstone Project Report</div>
-    <div class="cover-rule"></div>
+<div class="cover-simple">
+  <div class="cs-top">
+    <div class="cs-kicker">Capstone Project Report</div>
+    <div class="cs-rule"></div>
   </div>
-  <div class="cover-main">
-    <div class="cover-kicker">Python &middot; Data Analysis &middot; Visualisation</div>
-    <h1>Python Productivity<br>Management System</h1>
-    <div class="cover-sub">Design, implementation and analysis of a task management and productivity insights application</div>
+  <div class="cs-middle">
+    <h1>Python Productivity Management System</h1>
+    <div class="cs-sub">Design, implementation and analysis of a task management and productivity insights application</div>
   </div>
-  <div class="cover-card">
-    <div class="cover-card-title">Submitted by</div>
-    <div class="cover-name">Somendra Mishra</div>
-    <div class="cover-meta">Roll No. 2601060088 &middot; BCA (AI &amp; DS) &middot; Section C</div>
-    <div class="cover-meta">Academic Year 2026&ndash;27</div>
+  <div class="cs-details">
+    <table>
+      <tr><td>Submitted by</td><td><strong>Somendra Mishra</strong></td></tr>
+      <tr><td>Roll Number</td><td>2601060088</td></tr>
+      <tr><td>Course</td><td>Bachelor of Computer Applications (Artificial Intelligence and Data Science)</td></tr>
+      <tr><td>Section</td><td>C</td></tr>
+      <tr><td>Academic Year</td><td>2026&ndash;27</td></tr>
+      <tr><td>Department</td><td>Computer Applications</td></tr>
+      <tr><td>Repository</td><td>github.com/Somendra-Mishra/python-productivity-capstone</td></tr>
+    </table>
   </div>
-  <div class="cover-bottom">
-    <div>Department of Computer Applications</div>
-    <div class="cover-url">github.com/Somendra-Mishra/python-productivity-capstone</div>
+  <div class="cs-bottom">
+    Submitted in partial fulfilment of the requirements for the award of the degree of Bachelor of Computer Applications
   </div>
 </div>
 
 <section class="front">
-  <span class="anchor">ANCHDECL</span>
-  <div class="front-kicker">Capstone Project</div>
-  <h1 class="front-title">Declaration</h1>
-  <p>I hereby declare that the project report entitled <strong>&ldquo;Python Productivity Management System&rdquo;</strong>, submitted in partial fulfilment of the requirements for the award of the degree of Bachelor of Computer Applications (Artificial Intelligence and Data Science), is my original work.</p>
-  <p>The application, data model, sample dataset, analysis code, charts, tests and documentation presented in this report were designed and implemented by me. External libraries used in the project are acknowledged in the References section. This work has not been submitted, in whole or in part, for any other degree, diploma or examination.</p>
-  <p>I understand that any breach of academic integrity may result in disciplinary action as per the rules of the institution.</p>
-  <div class="signature-block">
-    <div>
-      <div class="sig-line"></div>
-      <div class="sig-label">Somendra Mishra</div>
-      <div class="sig-sub">Roll No. 2601060088</div>
-      <div class="sig-sub">BCA (AI &amp; DS), Section C</div>
-    </div>
-    <div>
-      <div class="sig-line"></div>
-      <div class="sig-label">Date</div>
-      <div class="sig-sub">02 December 2026</div>
-      <div class="sig-sub">Place: ____________________</div>
-    </div>
-  </div>
-</section>
-
-<section class="front">
-  <span class="anchor">ANCHCERT</span>
-  <div class="front-kicker">Department of Computer Applications</div>
-  <h1 class="front-title">Certificate</h1>
-  <p>This is to certify that the project work entitled <strong>&ldquo;Python Productivity Management System&rdquo;</strong> has been carried out by <strong>Somendra Mishra</strong>, Roll No. <strong>2601060088</strong>, a student of <strong>BCA (Artificial Intelligence and Data Science), Section C</strong>, during the academic year 2026&ndash;27.</p>
-  <p>The work has been completed under my supervision and is a bonafide record of the student&rsquo;s own effort. The project demonstrates the design and implementation of a task management application with CSV storage, productivity analysis using Pandas, visualisation using Matplotlib, automated testing and documentation.</p>
-  <p>This report is submitted in partial fulfilment of the requirements for the award of the degree of Bachelor of Computer Applications (Artificial Intelligence and Data Science).</p>
-  <div class="signature-block">
-    <div>
-      <div class="sig-line"></div>
-      <div class="sig-label">Project Guide</div>
-      <div class="sig-sub">Name: ____________________</div>
-      <div class="sig-sub">Designation: ______________</div>
-    </div>
-    <div>
-      <div class="sig-line"></div>
-      <div class="sig-label">Head of Department</div>
-      <div class="sig-sub">Name: ____________________</div>
-      <div class="sig-sub">Date: ____________________</div>
-    </div>
-  </div>
-  <div class="signature-block" style="margin-top:16mm">
-    <div>
-      <div class="sig-line"></div>
-      <div class="sig-label">Internal Examiner</div>
-      <div class="sig-sub">Signature and date</div>
-    </div>
-    <div>
-      <div class="sig-line"></div>
-      <div class="sig-label">External Examiner</div>
-      <div class="sig-sub">Signature and date</div>
-    </div>
-  </div>
-</section>
-
-<section class="front">
-  <span class="anchor">ANCHACK</span>
-  <div class="front-kicker">Capstone Project</div>
-  <h1 class="front-title">Acknowledgement</h1>
-  <p>I would like to express my sincere gratitude to my project guide and the faculty of the Department of Computer Applications for their guidance, feedback and encouragement throughout this capstone project. Their suggestions helped me turn an initial idea into a complete, tested and documented application.</p>
-  <p>I am thankful to the institution for providing the academic environment, laboratory access and time needed to complete this work. I also thank my classmates and friends who reviewed the application, tested the menu flows and offered practical suggestions for improving the interface and the analysis.</p>
-  <p>Finally, I thank my family for their constant support and patience during the development of this project. I am also grateful to the open-source community behind Python, Pandas and Matplotlib, whose well-documented libraries made the analytical and visual parts of this project possible.</p>
-  <div class="signature-block">
-    <div>
-      <div class="sig-line"></div>
-      <div class="sig-label">Somendra Mishra</div>
-      <div class="sig-sub">Roll No. 2601060088</div>
-    </div>
-    <div>
-      <div class="sig-line"></div>
-      <div class="sig-label">Date</div>
-      <div class="sig-sub">02 December 2026</div>
-    </div>
-  </div>
-</section>
-
-<section class="front">
   <span class="anchor">ANCHTOC</span>
   <h1 class="front-title">Table of Contents</h1>
-  <div class="toc-row toc-l1"><span class="toc-title">Declaration</span><span class="toc-dots"></span><span class="toc-page">i</span></div>
-<div class="toc-row toc-l1"><span class="toc-title">Certificate</span><span class="toc-dots"></span><span class="toc-page">ii</span></div>
-<div class="toc-row toc-l1"><span class="toc-title">Acknowledgement</span><span class="toc-dots"></span><span class="toc-page">iii</span></div>
-<div class="toc-row toc-l1"><span class="toc-title">List of Figures and Tables</span><span class="toc-dots"></span><span class="toc-page">vi</span></div>
-<div class="toc-row toc-l1"><span class="toc-title">Abstract</span><span class="toc-dots"></span><span class="toc-page">viii</span></div>
+  <div class="toc-row toc-l1"><span class="toc-title">List of Figures and Tables</span><span class="toc-dots"></span><span class="toc-page">iii</span></div>
+<div class="toc-row toc-l1"><span class="toc-title">Abstract</span><span class="toc-dots"></span><span class="toc-page">v</span></div>
 <div class="toc-row toc-l1"><span class="toc-title">1. Introduction</span><span class="toc-dots"></span><span class="toc-page">1</span></div>
 <div class="toc-row toc-l2"><span class="toc-title">1.1 Background</span><span class="toc-dots"></span><span class="toc-page">1</span></div>
 <div class="toc-row toc-l2"><span class="toc-title">1.2 Problem Statement</span><span class="toc-dots"></span><span class="toc-page">1</span></div>
