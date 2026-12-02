@@ -1,0 +1,56 @@
+﻿
+==============================================================================
+  Python Productivity Management System v1.0.0
+  Somendra Mishra | Roll 2601060088 | BCA (AI & DS) - Section C
+  https://github.com/Somendra-Mishra
+==============================================================================
+Loaded 40 task(s): 5 pending, 3 in progress, 32 completed.
+
+--- Main Menu ---
+1. Add task
+2. View / search tasks
+3. Update task
+4. Mark task complete
+5. Delete task
+6. Productivity analysis and charts
+7. Validation / exception-handling demo
+8. Run automated tests
+9. Exit
+Select an option: 
+--- Add Task ---
+Title: Description (optional): Category:
+  1. Work
+  2. Study
+  3. Health
+  4. Personal
+  5. Finance
+  6. Other
+Choice [Other]: Priority:
+  1. High
+  2. Medium
+  3. Low
+  Press Enter to use automatic priority.
+Choice: Created date (YYYY-MM-DD) [2026-12-02]: Due date (YYYY-MM-DD) [2026-12-05]: Estimated minutes (1-1440) [30]: Tags (semicolon-separated, optional): Status:
+  1. Pending
+  2. In Progress
+  3. Completed
+Choice [Pending]: 
+[SUCCESS] Task added.
++-------+-------------------+----------+----------+---------+------------+-----+--------+
+| ID    | Title             | Category | Priority | Status  | Due        | Est | Actual |
++-------+-------------------+----------+----------+---------+------------+-----+--------+
+| T0041 | Prepare demo task | Work     | Medium   | Pending | 2026-12-05 | 30  |        |
++-------+-------------------+----------+----------+---------+------------+-----+--------+
+
+--- Main Menu ---
+1. Add task
+2. View / search tasks
+3. Update task
+4. Mark task complete
+5. Delete task
+6. Productivity analysis and charts
+7. Validation / exception-handling demo
+8. Run automated tests
+9. Exit
+Select an option: 
+Goodbye. Keep tracking your productivity.

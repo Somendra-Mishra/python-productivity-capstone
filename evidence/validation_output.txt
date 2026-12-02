@@ -1,0 +1,32 @@
+﻿
+==========================================================================
+VALIDATION AND EXCEPTION-HANDLING DEMONSTRATION
+==========================================================================
+[HANDLED] Empty title is rejected -> Title cannot be empty.
+[HANDLED] Invalid date format is rejected -> Due date is not a valid calendar date: 2026-02-30
+[HANDLED] Invalid category is rejected -> Category must be one of: Work, Study, Health, Personal, Finance, Other.
+[HANDLED] Estimated minutes below boundary is rejected -> Estimated minutes must be between 1 and 1440.
+[HANDLED] Estimated minutes above boundary is rejected -> Estimated minutes must be between 1 and 1440.
+[HANDLED] Completed task without completion date is rejected -> Completed tasks require a completed date.
+[HANDLED] Missing task update is handled -> Task 'T9999' was not found.
+[HANDLED] Missing task delete is handled -> Task 'T9999' was not found.
+
+Auto-priority boundary rules:
+  Due in  0 day(s) -> High
+  Due in  1 day(s) -> High
+  Due in  2 day(s) -> High
+  Due in  3 day(s) -> Medium
+  Due in  7 day(s) -> Medium
+  Due in  8 day(s) -> Low
+
+Boundary values that are accepted:
+  [PASS] 1 minutes accepted as T0001
+  [PASS] 1440 minutes accepted as T0002
+
+==========================================================================
+CORRUPTED CSV ROW HANDLING
+==========================================================================
+Loaded valid rows: 1
+[HANDLED] Row 3 skipped: Created date must use the YYYY-MM-DD format.
+
+Validation demo completed. Active task data was not modified.

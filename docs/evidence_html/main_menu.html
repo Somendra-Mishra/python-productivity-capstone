@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Main menu | Python Productivity Management System</title>
+  <style>
+:root {
+  --bg: #0b1220;
+  --panel: #111b2e;
+  --panel-2: #0d1626;
+  --ink: #d8e6f5;
+  --muted: #8fa6bf;
+  --line: #22334a;
+  --green: #7bd88f;
+  --blue: #7cc4ff;
+  --amber: #f3c969;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 34px;
+  background: radial-gradient(circle at top left, #172743, var(--bg) 55%);
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+.wrap { max-width: 1500px; margin: 0 auto; }
+header { margin-bottom: 18px; }
+header h1 { margin: 0 0 6px; font-size: 27px; }
+header p { margin: 2px 0; color: var(--muted); font-size: 14px; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.badge { border: 1px solid var(--line); background: rgba(255,255,255,.04); padding: 6px 10px; border-radius: 999px; font-size: 12px; color: var(--ink); }
+.terminal {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--panel);
+  box-shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 14px;
+  background: linear-gradient(#18263c, #121e31);
+  border-bottom: 1px solid var(--line);
+}
+.dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.red { background: #ff6b6b; }
+.yellow { background: #ffd166; }
+.green { background: #6ee7a0; }
+.bar span.title { margin-left: 8px; color: var(--muted); font-size: 12px; }
+pre {
+  margin: 0;
+  padding: 20px 22px 26px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+}
+footer { margin-top: 14px; color: var(--muted); font-size: 12px; text-align: right; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Main menu</h1>
+      <p>Python Productivity Management System — captured CLI evidence</p>
+      <div class="badges">
+        <span class="badge">Somendra Mishra</span>
+        <span class="badge">Roll 2601060088</span>
+        <span class="badge">BCA (AI &amp; DS) — Section C</span>
+      </div>
+    </header>
+    <div class="terminal">
+      <div class="bar">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+        <span class="title">python main.py</span>
+      </div>
+      <pre>﻿
+==============================================================================
+  Python Productivity Management System v1.0.0
+  Somendra Mishra | Roll 2601060088 | BCA (AI &amp; DS) - Section C
+  https://github.com/Somendra-Mishra
+==============================================================================
+Loaded 40 task(s): 5 pending, 3 in progress, 32 completed.
+
+--- Main Menu ---
+1. Add task
+2. View / search tasks
+3. Update task
+4. Mark task complete
+5. Delete task
+6. Productivity analysis and charts
+7. Validation / exception-handling demo
+8. Run automated tests
+9. Exit</pre>
+    </div>
+    <footer>Captured from the running Python application.</footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Capstone Report — Somendra Mishra</title>
+  <style>
+@page { size: A4; margin: 15mm 14mm 16mm; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: #17212b;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 11.2px;
+  line-height: 1.55;
+}
+.cover {
+  min-height: 250mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-top: 9px solid #245b8f;
+  border-bottom: 9px solid #2e7d4f;
+  padding: 26mm 20mm;
+  margin-bottom: 12mm;
+  page-break-after: always;
+}
+.cover .eyebrow { color: #2e7d4f; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 11px; }
+.cover h1 { font-size: 34px; line-height: 1.1; color: #123b5d; margin: 10px 0 12px; border: 0; }
+.cover .subtitle { font-size: 17px; color: #44566a; margin-bottom: 28px; }
+.cover .details { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 26px; max-width: 520px; font-size: 13px; }
+.cover .details strong { color: #123b5d; }
+.cover .note { margin-top: 30px; color: #5c6b7a; font-size: 12px; }
+h1 { font-size: 24px; color: #123b5d; border-bottom: 2px solid #245b8f; padding-bottom: 6px; }
+h2 { font-size: 17px; color: #245b8f; margin-top: 24px; page-break-after: avoid; }
+h3 { font-size: 13.5px; color: #2e7d4f; page-break-after: avoid; }
+p { margin: 6px 0 8px; }
+ul, ol { margin: 6px 0 10px 20px; padding: 0; }
+li { margin: 3px 0; }
+table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; page-break-inside: avoid; font-size: 10.3px; }
+th, td { border: 1px solid #d7e0e8; padding: 5px 6px; text-align: left; vertical-align: top; }
+th { background: #eaf1f7; color: #123b5d; }
+tr:nth-child(even) td { background: #fafcfd; }
+img { max-width: 100%; max-height: 185mm; display: block; margin: 10px auto 4px; border: 1px solid #d7e0e8; }
+em { color: #5c6b7a; }
+code { background: #f1f5f8; padding: 1px 4px; border-radius: 3px; font-family: Consolas, monospace; }
+pre { background: #f1f5f8; border: 1px solid #d7e0e8; padding: 9px 11px; border-radius: 5px; overflow-x: auto; page-break-inside: avoid; }
+pre code { background: transparent; padding: 0; }
+blockquote { border-left: 4px solid #2e7d4f; margin: 8px 0; padding: 4px 12px; color: #44566a; background: #f7fbf8; }
+a { color: #245b8f; }
+hr { border: 0; border-top: 1px solid #d7e0e8; margin: 16px 0; }
+</style>
+</head>
+<body>
+
+    <div class="cover">
+      <div class="eyebrow">Python Capstone Project</div>
+      <h1>Python Productivity Management System</h1>
+      <div class="subtitle">Task Management, Productivity Analysis and Visual Insights</div>
+      <div class="details">
+        <div><strong>Student</strong><br>Somendra Mishra</div>
+        <div><strong>Roll No.</strong><br>2601060088</div>
+        <div><strong>Course</strong><br>BCA (AI & DS)</div>
+        <div><strong>Section</strong><br>C</div>
+      </div>
+      <div class="note">Final report for the 100-mark Python capstone project. Includes design, implementation, analysis, testing, screenshots and evidence references.</div>
+    </div>
+    
+<h1>Python Productivity Management System</h1>
+<h2>Capstone Project Report</h2>
+<p><strong>Student:</strong> Somendra Mishra<br />
+<strong>Roll No.:</strong> 2601060088<br />
+<strong>Course:</strong> BCA (AI &amp; DS)<br />
+<strong>Section:</strong> C<br />
+<strong>GitHub:</strong> <a href="https://github.com/Somendra-Mishra">https://github.com/Somendra-Mishra</a><br />
+<strong>Repository:</strong> <a href="https://github.com/Somendra-Mishra/python-productivity-capstone">https://github.com/Somendra-Mishra/python-productivity-capstone</a></p>
+<hr />
+<h2>Abstract</h2>
+<p>The Python Productivity Management System is a single application for recording tasks, tracking completion and understanding productivity patterns. It uses a menu-driven command-line interface, CSV file storage, Pandas for analysis and Matplotlib for visualisations. The system supports task creation, search, update, completion and deletion, with validation and exception handling for invalid inputs. A deterministic sample of 40 tasks is included for demonstration. The current analysis shows an 80.0% completion rate, a 93.8% on-time rate, eight overdue tasks and a productivity score of 84.8 out of 100. Five labelled charts and a self-contained HTML dashboard present the results. The project includes 39 automated tests, captured output traces, screenshots and a short report.</p>
+<hr />
+<h2>1. Introduction</h2>
+<p>Task management is a common productivity problem. Tasks are often stored in notes, chats or memory, which makes it difficult to identify overdue work, compare categories or measure progress. A simple task list records what needs to be done, but it does not explain how work is progressing.</p>
+<p>This project addresses that gap by combining task management with analysis and visualisation in one Python application. The system is intentionally local and file-based so that it is easy to run, inspect and submit. It demonstrates practical use of Python data structures, CSV files, validation, exception handling, Pandas and Matplotlib.</p>
+<h3>Objectives</h3>
+<ul>
+<li>Build a complete task-management flow.</li>
+<li>Store records reliably in CSV.</li>
+<li>Apply clear category and priority rules.</li>
+<li>Analyse completion and workload patterns.</li>
+<li>Generate labelled charts and written insights.</li>
+<li>Test valid, invalid and boundary inputs.</li>
+<li>Document the system with screenshots and evidence.</li>
+</ul>
+<hr />
+<h2>2. System design</h2>
+<h3>2.1 Architecture</h3>
+<p>The application has one entry point, <code>main.py</code>, and a set of internal modules:</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>models.py</code></td>
+<td>Task data model, date parsing, validation and priority rules</td>
+</tr>
+<tr>
+<td><code>storage.py</code></td>
+<td>CSV loading, saving, backup and malformed-row handling</td>
+</tr>
+<tr>
+<td><code>task_manager.py</code></td>
+<td>Add, update, delete, search, filter and complete operations</td>
+</tr>
+<tr>
+<td><code>analytics.py</code></td>
+<td>Pandas metrics, summaries and insights</td>
+</tr>
+<tr>
+<td><code>charts.py</code></td>
+<td>Five Matplotlib charts</td>
+</tr>
+<tr>
+<td><code>reports.py</code></td>
+<td>Text reports and HTML dashboard</td>
+</tr>
+<tr>
+<td><code>display.py</code></td>
+<td>Console tables</td>
+</tr>
+<tr>
+<td><code>cli.py</code></td>
+<td>Menu and command-line flags</td>
+</tr>
+<tr>
+<td><code>demo.py</code></td>
+<td>Scripted walkthrough and validation evidence</td>
+</tr>
+<tr>
+<td><code>sample_data.py</code></td>
+<td>Deterministic sample data generation</td>
+</tr>
+</tbody>
+</table>
+<h3>2.2 Data model</h3>
+<p>Each task has the following fields:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>task_id</code></td>
+<td>Unique identifier</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>Short task name</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>Optional detail</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>Work, Study, Health, Personal, Finance or Other</td>
+</tr>
+<tr>
+<td><code>priority</code></td>
+<td>High, Medium or Low</td>
+</tr>
+<tr>
+<td><code>priority_mode</code></td>
+<td>Auto or manual</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>Pending, In Progress or Completed</td>
+</tr>
+<tr>
+<td><code>created_date</code></td>
+<td>Creation date</td>
+</tr>
+<tr>
+<td><code>due_date</code></td>
+<td>Deadline</td>
+</tr>
+<tr>
+<td><code>completed_date</code></td>
+<td>Completion date</td>
+</tr>
+<tr>
+<td><code>estimated_minutes</code></td>
+<td>Planned effort</td>
+</tr>
+<tr>
+<td><code>actual_minutes</code></td>
+<td>Actual effort</td>
+</tr>
+<tr>
+<td><code>tags</code></td>
+<td>Optional search labels</td>
+</tr>
+</tbody>
+</table>
+<h3>2.3 Priority rules</h3>
+<p>Automatic priority is based on the number of days until the due date:</p>
+<ul>
+<li>High: overdue, today or within 2 days</li>
+<li>Medium: 3–7 days</li>
+<li>Low: 8 or more days</li>
+</ul>
+<p>A manual priority is stored with <code>priority_mode=manual</code> and is not overwritten when the due date changes. Automatic priorities are recalculated when the due date changes.</p>
+<h3>2.4 Storage</h3>
+<p>Tasks are stored in <code>data/tasks.csv</code>. CSV was selected because it is readable, easy to inspect and directly compatible with Pandas. The storage layer creates a backup before overwriting and writes through a temporary file followed by an atomic replacement. Malformed rows are skipped with a warning instead of stopping the application.</p>
+<hr />
+<h2>3. Implementation</h2>
+<h3>3.1 Task management</h3>
+<p>The main menu provides options to add, view/search, update, complete and delete tasks. Every operation validates its input and saves the complete task collection to CSV. The search function matches keywords across IDs, titles, descriptions, categories, priorities, statuses and tags. Filters support status, category, priority, overdue state and a seven-day due-soon window.</p>
+<p><img alt="Main menu" src="screenshots/01_main_menu.png" /></p>
+<p><em>Figure 1: Main menu of the application.</em></p>
+<h3>3.2 Adding a task</h3>
+<p>The add-task flow prompts for a title, description, category, priority, created date, due date, estimated minutes, tags and status. Pressing Enter accepts sensible defaults. Automatic priority is assigned when no priority is selected.</p>
+<p><img alt="Add task workflow" src="screenshots/03_add_task.png" /></p>
+<p><em>Figure 2: Adding a task and receiving an automatic Medium priority.</em></p>
+<h3>3.3 Viewing and searching tasks</h3>
+<p>Tasks are displayed in a console table with ID, title, category, priority, status, due date, estimate and actual minutes. The table is sorted by due date, then priority.</p>
+<p><img alt="Task table" src="screenshots/02_task_table.png" /></p>
+<p><em>Figure 3: Task list with 40 sample records.</em></p>
+<h3>3.4 Updating and completing tasks</h3>
+<p>The update menu lets the user change one field at a time. When a task is marked complete, the application records today's date and the actual minutes. If actual minutes are left blank, the estimate is used.</p>
+<h3>3.5 Validation and exception handling</h3>
+<p>The system handles invalid dates, impossible dates, empty titles, invalid categories, out-of-range minutes, missing completion dates, non-existent IDs and malformed CSV rows. Expected errors use custom exception classes and produce friendly messages rather than tracebacks.</p>
+<p><img alt="Validation demo" src="screenshots/05_validation_demo.png" /></p>
+<p><em>Figure 4: Validation and exception-handling demonstration.</em></p>
+<hr />
+<h2>4. Productivity analysis and results</h2>
+<p>The sample dataset contains 40 tasks across six categories, spread over eight weeks. It includes completed, pending and in-progress work, with on-time, late and overdue examples.</p>
+<h3>4.1 Headline metrics</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total tasks</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr>
+<td>Completed</td>
+<td style="text-align: right;">32</td>
+</tr>
+<tr>
+<td>Pending</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>In progress</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Completion rate</td>
+<td style="text-align: right;">80.0%</td>
+</tr>
+<tr>
+<td>Overdue tasks</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>Overdue rate</td>
+<td style="text-align: right;">20.0%</td>
+</tr>
+<tr>
+<td>On-time completion rate</td>
+<td style="text-align: right;">93.8%</td>
+</tr>
+<tr>
+<td>On-time / late</td>
+<td style="text-align: right;">30 / 2</td>
+</tr>
+<tr>
+<td>Average turnaround</td>
+<td style="text-align: right;">1.4 days</td>
+</tr>
+<tr>
+<td>Average actual minutes</td>
+<td style="text-align: right;">68.4 minutes</td>
+</tr>
+<tr>
+<td>Estimated workload</td>
+<td style="text-align: right;">44.6 hours</td>
+</tr>
+<tr>
+<td>Actual workload</td>
+<td style="text-align: right;">36.5 hours</td>
+</tr>
+<tr>
+<td>Productivity score</td>
+<td style="text-align: right;">84.8 / 100</td>
+</tr>
+</tbody>
+</table>
+<p>The productivity score uses a transparent formula:</p>
+<pre><code class="language-text">Score = 45% completion rate
+      + 35% on-time rate
+      + 20% overdue control
+</code></pre>
+<h3>4.2 Category summary</h3>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th style="text-align: right;">Total</th>
+<th style="text-align: right;">Completed</th>
+<th style="text-align: right;">Completion rate</th>
+<th style="text-align: right;">On-time rate</th>
+<th style="text-align: right;">Overdue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Work</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">75.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Study</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">75.0%</td>
+<td style="text-align: right;">83.3%</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Health</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">75.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Personal</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">75.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Finance</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">87.5%</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Other</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>Finance has the highest completion rate. Work, Study, Health and Personal each have two overdue tasks, which suggests that pending work is distributed across categories rather than concentrated in one area.</p>
+<h3>4.3 Priority summary</h3>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th style="text-align: right;">Total</th>
+<th style="text-align: right;">Pending</th>
+<th style="text-align: right;">In Progress</th>
+<th style="text-align: right;">Completed</th>
+<th style="text-align: right;">Completion rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>High</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">100.0%</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">81.2%</td>
+</tr>
+<tr>
+<td>Low</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">68.8%</td>
+</tr>
+</tbody>
+</table>
+<p>High-priority tasks are fully completed in the sample. Low-priority tasks account for all five pending records, which is consistent with lower urgency but also creates a backlog risk.</p>
+<h3>4.4 Weekly trend</h3>
+<p>The weekly trend shows task creation and completion across nine calendar weeks. Completion activity remains relatively stable, with a peak of five completed tasks in the week starting 23 November 2026.</p>
+<p><img alt="Weekly completion trend" src="../charts/completion_trend.png" /></p>
+<p><em>Figure 5: Weekly creation and completion trend.</em></p>
+<h3>4.5 Visual insights</h3>
+<p><img alt="Category distribution" src="../charts/category_distribution.png" /></p>
+<p><em>Figure 6: Task distribution by category.</em></p>
+<p><img alt="Status by priority" src="../charts/priority_status.png" /></p>
+<p><em>Figure 7: Status distribution by priority.</em></p>
+<p><img alt="Completion rate by category" src="../charts/completion_rate_by_category.png" /></p>
+<p><em>Figure 8: Completion rate by category.</em></p>
+<p><img alt="Workload by category" src="../charts/workload_by_category.png" /></p>
+<p><em>Figure 9: Estimated versus actual workload.</em></p>
+<h3>4.6 Generated insights</h3>
+<p>The application produces the following observations:</p>
+<ul>
+<li>Completion rate is 80.0% (32 of 40 tasks completed).</li>
+<li>8 tasks are overdue, giving an overdue rate of 20.0%.</li>
+<li>On-time completion rate is 93.8% (30 on time, 2 late).</li>
+<li>Work is the most active category with 8 tasks.</li>
+<li>Finance has the highest completion rate at 100.0%.</li>
+<li>Work carries the largest estimated workload at 8.9 hours.</li>
+<li>Weekly completions peaked in the week starting 23 November 2026 with 5 completed tasks.</li>
+<li>High-priority tasks have a 100.0% completion rate.</li>
+<li>Average turnaround time is 1.4 days, with 68.4 average actual minutes per completed task.</li>
+<li>Overall productivity score: 84.8/100.</li>
+</ul>
+<p><img alt="Analysis output" src="screenshots/04_analysis_summary.png" /></p>
+<p><em>Figure 10: Console analysis output.</em></p>
+<hr />
+<h2>5. Dashboard</h2>
+<p>The application generates a self-contained HTML dashboard with summary cards, insights, charts and data tables. The dashboard can be opened in a browser and used as a visual report.</p>
+<p><img alt="Dashboard" src="screenshots/07_dashboard.png" /></p>
+<p><em>Figure 11: Generated HTML dashboard.</em></p>
+<p>The dashboard is stored at <code>reports/dashboard.html</code>. It embeds chart images directly, so it works without a web server.</p>
+<hr />
+<h2>6. Testing</h2>
+<p>The project contains 39 automated tests using Python's built-in <code>unittest</code> framework.</p>
+<table>
+<thead>
+<tr>
+<th>Test area</th>
+<th>Coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task manager</td>
+<td>Add, update, delete, search, filters, completion, persistence</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>Empty titles, invalid dates, categories, priorities, statuses</td>
+</tr>
+<tr>
+<td>Boundaries</td>
+<td>Minutes 0/1/1440/1441, priority days 0/2/3/7/8</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Missing files, round trips, malformed rows, backups</td>
+</tr>
+<tr>
+<td>Analytics</td>
+<td>Metrics, category and priority summaries, weekly trends</td>
+</tr>
+<tr>
+<td>Robustness</td>
+<td>Empty datasets, placeholder charts, report generation</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">Ran 39 tests
+OK
+</code></pre>
+<p><img alt="Test results" src="screenshots/06_test_results.png" /></p>
+<p><em>Figure 12: Automated test output.</em></p>
+<p>The manual test matrix is documented in <code>docs/TEST_CASES.md</code>. Captured evidence is available in <code>evidence/test_output.txt</code> and <code>evidence/validation_output.txt</code>.</p>
+<hr />
+<h2>7. Discussion</h2>
+<p>The sample results show a strong completion rate and a high on-time rate, but overdue work remains at 20%. The category summaries show that overdue tasks are spread evenly across Work, Study, Health and Personal. This suggests that the backlog is not caused by one category alone. Low-priority tasks contain all five pending records, which may be acceptable in the short term but could become a problem if they remain unfinished.</p>
+<p>The weekly trend is relatively stable, with five to six created tasks per week and three to five completions per week. This is a healthy but slightly uneven flow. A user could use the trend to compare busy weeks with completion output.</p>
+<p>The productivity score is useful as a single summary, but it should not replace the detailed metrics. A high completion rate can hide late work, and a high on-time rate can hide a small number of completed tasks. The dashboard presents both together.</p>
+<hr />
+<h2>8. Limitations and future work</h2>
+<h3>Limitations</h3>
+<ul>
+<li>The application is single-user and local.</li>
+<li>CSV is not designed for concurrent access.</li>
+<li>The interface is a CLI rather than a graphical application.</li>
+<li>Charts are static images.</li>
+<li>The sample data is generated rather than collected from a real user.</li>
+</ul>
+<h3>Future improvements</h3>
+<ul>
+<li>Add a Tkinter or web dashboard for data entry.</li>
+<li>Add recurring tasks and reminders.</li>
+<li>Add JSON export and import.</li>
+<li>Add calendar integration.</li>
+<li>Add interactive filters to the dashboard.</li>
+<li>Add a habit tracker and contribution heatmap.</li>
+<li>Add user accounts and encrypted storage.</li>
+</ul>
+<hr />
+<h2>9. Conclusion</h2>
+<p>The Python Productivity Management System meets the capstone requirements in one integrated application. It manages tasks, stores records in CSV, validates input, handles errors, analyses productivity with Pandas and generates labelled visual insights with Matplotlib. The sample run demonstrates an 80.0% completion rate, a 93.8% on-time rate and a productivity score of 84.8/100. The project includes automated tests, sample records, screenshots, charts, output traces and documentation, making the results reproducible and easy to demonstrate.</p>
+<hr />
+<h2>Appendix A — How to run</h2>
+<pre><code class="language-bash">git clone https://github.com/Somendra-Mishra/python-productivity-capstone.git
+cd python-productivity-capstone
+
+python -m venv .venv
+# Windows:
+.venv\Scripts\activate
+# macOS/Linux:
+# source .venv/bin/activate
+
+pip install -r requirements.txt
+
+python main.py --seed
+python main.py
+</code></pre>
+<p>Other modes:</p>
+<pre><code class="language-bash">python main.py --analyze
+python main.py --demo
+python main.py --validate-demo
+python main.py --test
+</code></pre>
+<h2>Appendix B — Evidence files</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>evidence/menu_output.txt</code></td>
+<td>Interactive menu and task table trace</td>
+</tr>
+<tr>
+<td><code>evidence/add_task_output.txt</code></td>
+<td>Add-task workflow trace</td>
+</tr>
+<tr>
+<td><code>evidence/analysis_output.txt</code></td>
+<td>Full analysis and chart generation trace</td>
+</tr>
+<tr>
+<td><code>evidence/validation_output.txt</code></td>
+<td>Invalid and boundary input demonstration</td>
+</tr>
+<tr>
+<td><code>evidence/demo_output.txt</code></td>
+<td>Complete scripted walkthrough</td>
+</tr>
+<tr>
+<td><code>evidence/test_output.txt</code></td>
+<td>Automated test results</td>
+</tr>
+<tr>
+<td><code>reports/summary.txt</code></td>
+<td>Plain-text analysis report</td>
+</tr>
+<tr>
+<td><code>reports/insights.txt</code></td>
+<td>Generated insights</td>
+</tr>
+<tr>
+<td><code>reports/dashboard.html</code></td>
+<td>Visual dashboard</td>
+</tr>
+<tr>
+<td><code>docs/screenshots/</code></td>
+<td>Screenshots used in this report</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

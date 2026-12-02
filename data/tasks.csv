@@ -1,0 +1,41 @@
+task_id,title,description,category,priority,priority_mode,status,created_date,due_date,completed_date,estimated_minutes,actual_minutes,tags
+T0001,Prepare capstone proposal,Sample record for work productivity tracking.,Work,High,manual,Completed,2026-10-07,2026-10-09,2026-10-07,30,15,work;capstone
+T0002,Submit weekly project update,Sample record for work productivity tracking.,Work,Medium,auto,Completed,2026-10-08,2026-10-12,2026-10-09,45,45,work;capstone
+T0003,Review database assignment,Sample record for work productivity tracking.,Work,Medium,auto,Completed,2026-10-09,2026-10-15,2026-10-11,60,70,work;capstone
+T0004,Prepare presentation slides,Sample record for work productivity tracking.,Work,Low,auto,Completed,2026-10-11,2026-10-19,2026-10-14,90,110,work;capstone
+T0005,Attend team stand-up,Sample record for work productivity tracking.,Work,Low,auto,Pending,2026-10-12,2026-10-22,,120,,work;capstone
+T0006,Update project tracker,Sample record for work productivity tracking.,Work,High,auto,Completed,2026-10-14,2026-10-16,2026-10-15,15,15,work;capstone
+T0007,Write client email,Sample record for work productivity tracking.,Work,Medium,auto,Completed,2026-10-15,2026-10-19,2026-10-17,75,85,work;capstone
+T0008,Organize project files,Sample record for work productivity tracking.,Work,Medium,manual,In Progress,2026-10-17,2026-10-23,,100,,work;capstone
+T0009,Revise pandas notes,Sample record for study productivity tracking.,Study,Low,auto,Completed,2026-10-18,2026-10-26,2026-10-18,30,15,study;capstone
+T0010,Practice Python exercises,Sample record for study productivity tracking.,Study,Low,auto,Pending,2026-10-19,2026-10-29,,45,,study;capstone
+T0011,Read data visualization chapter,Sample record for study productivity tracking.,Study,High,auto,Completed,2026-10-21,2026-10-23,2026-10-23,60,70,study;capstone
+T0012,Solve statistics worksheet,Sample record for study productivity tracking.,Study,Medium,auto,Completed,2026-10-22,2026-10-26,2026-10-25,90,110,study;capstone
+T0013,Watch ML lecture,Sample record for study productivity tracking.,Study,Medium,auto,Completed,2026-10-24,2026-10-30,2026-10-24,120,105,study;capstone
+T0014,Build practice chart,Sample record for study productivity tracking.,Study,Low,auto,Completed,2026-10-25,2026-11-02,2026-10-26,15,15,study;capstone
+T0015,Review SQL joins,Sample record for study productivity tracking.,Study,Low,manual,Pending,2026-10-27,2026-11-06,,75,,study;capstone
+T0016,Complete mock test,Sample record for study productivity tracking.,Study,High,auto,Completed,2026-10-28,2026-10-30,2026-10-31,100,120,study;capstone
+T0017,Morning walk,Sample record for health productivity tracking.,Health,Medium,auto,Completed,2026-10-29,2026-11-02,2026-10-29,30,15,health
+T0018,30-minute workout,Sample record for health productivity tracking.,Health,Medium,auto,In Progress,2026-10-31,2026-11-06,,45,,health
+T0019,Meal prep for week,Sample record for health productivity tracking.,Health,Low,auto,Completed,2026-11-01,2026-11-09,2026-11-03,60,70,health
+T0020,Drink 2L water,Sample record for health productivity tracking.,Health,Low,auto,Pending,2026-11-03,2026-11-13,,90,,health
+T0021,Sleep before 11 PM,Sample record for health productivity tracking.,Health,High,auto,Completed,2026-11-04,2026-11-06,2026-11-04,120,105,health
+T0022,Evening stretch,Sample record for health productivity tracking.,Health,High,manual,Completed,2026-11-06,2026-11-10,2026-11-07,15,15,health
+T0023,Doctor appointment,Sample record for health productivity tracking.,Health,Medium,auto,Completed,2026-11-07,2026-11-13,2026-11-09,75,85,health
+T0024,Weekly health check,Sample record for health productivity tracking.,Health,Low,auto,Completed,2026-11-09,2026-11-17,2026-11-12,100,120,health
+T0025,Update CV,Sample record for personal productivity tracking.,Personal,Low,auto,Pending,2026-11-10,2026-11-20,,30,,personal
+T0026,Call family,Sample record for personal productivity tracking.,Personal,High,auto,Completed,2026-11-11,2026-11-13,2026-11-12,45,45,personal
+T0027,Clean study desk,Sample record for personal productivity tracking.,Personal,Medium,auto,Completed,2026-11-13,2026-11-17,2026-11-15,60,70,personal
+T0028,Plan weekend trip,Sample record for personal productivity tracking.,Personal,Medium,auto,In Progress,2026-11-14,2026-11-20,,90,,personal
+T0029,Read 20 pages,Sample record for personal productivity tracking.,Personal,Medium,manual,Completed,2026-11-16,2026-11-24,2026-11-16,120,105,personal
+T0030,Buy groceries,Sample record for personal productivity tracking.,Personal,Low,auto,Completed,2026-11-17,2026-11-27,2026-11-18,15,15,personal
+T0031,Backup laptop,Sample record for personal productivity tracking.,Personal,High,auto,Completed,2026-11-19,2026-11-21,2026-11-21,75,85,personal
+T0032,Journal for 10 minutes,Sample record for personal productivity tracking.,Personal,Medium,auto,Completed,2026-11-20,2026-11-24,2026-11-23,100,120,personal
+T0033,Pay internet bill,Sample record for finance productivity tracking.,Finance,Medium,auto,Completed,2026-11-21,2026-11-27,2026-11-21,30,15,finance
+T0034,Track monthly expenses,Sample record for finance productivity tracking.,Finance,Low,auto,Completed,2026-11-23,2026-12-01,2026-11-24,45,45,finance
+T0035,Review savings goal,Sample record for finance productivity tracking.,Finance,Low,auto,Completed,2026-11-24,2026-12-04,2026-11-26,60,70,finance
+T0036,Renew bus pass,Sample record for finance productivity tracking.,Finance,Low,manual,Completed,2026-11-26,2026-11-28,2026-11-29,90,110,finance
+T0037,Compare insurance plans,Sample record for finance productivity tracking.,Finance,Medium,auto,Completed,2026-11-27,2026-12-01,2026-11-27,120,105,finance
+T0038,Set budget for month,Sample record for finance productivity tracking.,Finance,Medium,auto,Completed,2026-11-29,2026-12-05,2026-11-30,15,15,finance
+T0039,Check bank statement,Sample record for finance productivity tracking.,Finance,Low,auto,Completed,2026-11-30,2026-12-08,2026-12-02,75,85,finance
+T0040,Pay electricity bill,Sample record for finance productivity tracking.,Finance,Low,auto,Completed,2026-12-02,2026-12-12,2026-12-02,100,120,finance

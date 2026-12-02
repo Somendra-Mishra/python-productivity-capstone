@@ -1,0 +1,70 @@
+﻿
+--- Productivity Analysis ---
++------------------------+----------+
+| Metric                 | Value    |
++------------------------+----------+
+| Total tasks            | 40       |
+| Completed              | 32       |
+| Pending                | 5        |
+| In progress            | 3        |
+| Completion rate        | 80.0%    |
+| Overdue tasks          | 8        |
+| Overdue rate           | 20.0%    |
+| On-time rate           | 93.8%    |
+| Average turnaround     | 1.4 days |
+| Average actual minutes | 68.4 min |
+| Estimated hours        | 44.6 h   |
+| Actual hours           | 36.5 h   |
+| Productivity score     | 84.8/100 |
++------------------------+----------+
+
+Category Summary:
+Category  Total  Completed  Completion Rate %  On-time %  Overdue  Estimated Hours  Actual Hours  Avg Actual Min
+    Work      8          6               75.0      100.0        2              8.9           5.7            56.7
+   Study      8          6               75.0       83.3        2              8.9           7.2            72.5
+  Health      8          6               75.0      100.0        2              8.9           6.8            68.3
+Personal      8          6               75.0      100.0        2              8.9           7.3            73.3
+ Finance      8          8              100.0       87.5        0              8.9           9.4            70.6
+   Other      0          0                0.0        0.0        0              0.0           0.0             0.0
+
+Priority Summary:
+Priority  Total  Pending  In Progress  Completed  Completion Rate %
+    High      8        0            0          8              100.0
+  Medium     16        0            3         13               81.2
+     Low     16        5            0         11               68.8
+
+Weekly Trend:
+       Week  Created  Completed
+05 Oct 2026        4          3
+12 Oct 2026        5          4
+19 Oct 2026        5          3
+26 Oct 2026        5          3
+02 Nov 2026        4          3
+09 Nov 2026        5          4
+16 Nov 2026        5          4
+23 Nov 2026        5          5
+30 Nov 2026        2          3
+
+Insights:
+- Completion rate is 80.0% (32 of 40 tasks completed).
+- 8 task(s) are overdue, giving an overdue rate of 20.0%.
+- On-time completion rate is 93.8% (30 on time, 2 late).
+- Work is the most active category with 8 task(s).
+- Finance has the highest completion rate at 100.0%.
+- Work carries the largest estimated workload at 8.9 hour(s).
+- Weekly completions peaked in the week starting 23 Nov 2026 with 5 completed task(s).
+- High-priority tasks have a 100.0% completion rate (8 of 8).
+- Average turnaround time is 1.4 day(s), with 68.4 average actual minutes per completed task.
+- Overall productivity score: 84.8/100 (45% completion, 35% on-time performance, 20% overdue control).
+
+Charts generated:
+- Weekly Completion Trend: C:\Users\somen\OneDrive\Documents\Default Project\python-productivity-capstone\charts\completion_trend.png
+- Category Distribution: C:\Users\somen\OneDrive\Documents\Default Project\python-productivity-capstone\charts\category_distribution.png
+- Status by Priority: C:\Users\somen\OneDrive\Documents\Default Project\python-productivity-capstone\charts\priority_status.png
+- Completion Rate by Category: C:\Users\somen\OneDrive\Documents\Default Project\python-productivity-capstone\charts\completion_rate_by_category.png
+- Workload by Category: C:\Users\somen\OneDrive\Documents\Default Project\python-productivity-capstone\charts\workload_by_category.png
+
+Reports generated:
+- summary: C:\Users\somen\OneDrive\Documents\Default Project\python-productivity-capstone\reports\summary.txt
+- insights: C:\Users\somen\OneDrive\Documents\Default Project\python-productivity-capstone\reports\insights.txt
+- dashboard: C:\Users\somen\OneDrive\Documents\Default Project\python-productivity-capstone\reports\dashboard.html

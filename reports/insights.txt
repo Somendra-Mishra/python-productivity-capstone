@@ -1,0 +1,10 @@
+- Completion rate is 80.0% (32 of 40 tasks completed).
+- 8 task(s) are overdue, giving an overdue rate of 20.0%.
+- On-time completion rate is 93.8% (30 on time, 2 late).
+- Work is the most active category with 8 task(s).
+- Finance has the highest completion rate at 100.0%.
+- Work carries the largest estimated workload at 8.9 hour(s).
+- Weekly completions peaked in the week starting 23 Nov 2026 with 5 completed task(s).
+- High-priority tasks have a 100.0% completion rate (8 of 8).
+- Average turnaround time is 1.4 day(s), with 68.4 average actual minutes per completed task.
+- Overall productivity score: 84.8/100 (45% completion, 35% on-time performance, 20% overdue control).

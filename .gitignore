@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Application runtime logs and temporary files
+logs/*.log
+data/*.tmp
+data/*_backup.csv
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Keep generated deliverables:
+# charts/*.png
+# evidence/*
+# reports/*
+# docs/*

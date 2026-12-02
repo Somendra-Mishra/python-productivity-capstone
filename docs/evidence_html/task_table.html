@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task table and search output | Python Productivity Management System</title>
+  <style>
+:root {
+  --bg: #0b1220;
+  --panel: #111b2e;
+  --panel-2: #0d1626;
+  --ink: #d8e6f5;
+  --muted: #8fa6bf;
+  --line: #22334a;
+  --green: #7bd88f;
+  --blue: #7cc4ff;
+  --amber: #f3c969;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 34px;
+  background: radial-gradient(circle at top left, #172743, var(--bg) 55%);
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+.wrap { max-width: 1500px; margin: 0 auto; }
+header { margin-bottom: 18px; }
+header h1 { margin: 0 0 6px; font-size: 27px; }
+header p { margin: 2px 0; color: var(--muted); font-size: 14px; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.badge { border: 1px solid var(--line); background: rgba(255,255,255,.04); padding: 6px 10px; border-radius: 999px; font-size: 12px; color: var(--ink); }
+.terminal {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--panel);
+  box-shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 14px;
+  background: linear-gradient(#18263c, #121e31);
+  border-bottom: 1px solid var(--line);
+}
+.dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.red { background: #ff6b6b; }
+.yellow { background: #ffd166; }
+.green { background: #6ee7a0; }
+.bar span.title { margin-left: 8px; color: var(--muted); font-size: 12px; }
+pre {
+  margin: 0;
+  padding: 20px 22px 26px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+}
+footer { margin-top: 14px; color: var(--muted); font-size: 12px; text-align: right; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Task table and search output</h1>
+      <p>Python Productivity Management System — captured CLI evidence</p>
+      <div class="badges">
+        <span class="badge">Somendra Mishra</span>
+        <span class="badge">Roll 2601060088</span>
+        <span class="badge">BCA (AI &amp; DS) — Section C</span>
+      </div>
+    </header>
+    <div class="terminal">
+      <div class="bar">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+        <span class="title">python main.py</span>
+      </div>
+      <pre>--- View / Search Tasks ---
+1. Show all tasks
+2. Search by keyword
+3. Filter by status
+4. Filter by category
+5. Show overdue tasks
+6. Show tasks due in the next 7 days
+7. Back
+Choice: 
++-------+--------------------------------+----------+----------+-------------+------------+-----+--------+
+| ID    | Title                          | Category | Priority | Status      | Due        | Est | Actual |
++-------+--------------------------------+----------+----------+-------------+------------+-----+--------+
+| T0001 | Prepare capstone proposal      | Work     | High     | Completed   | 2026-10-09 | 30  | 15     |
+| T0002 | Submit weekly project update   | Work     | Medium   | Completed   | 2026-10-12 | 45  | 45     |
+| T0003 | Review database assignment     | Work     | Medium   | Completed   | 2026-10-15 | 60  | 70     |
+| T0006 | Update project tracker         | Work     | High     | Completed   | 2026-10-16 | 15  | 15     |
+| T0007 | Write client email             | Work     | Medium   | Completed   | 2026-10-19 | 75  | 85     |
+| T0004 | Prepare presentation slides    | Work     | Low      | Completed   | 2026-10-19 | 90  | 110    |
+| T0005 | Attend team stand-up           | Work     | Low      | Pending     | 2026-10-22 | 120 |        |
+| T0011 | Read data visualization cha... | Study    | High     | Completed   | 2026-10-23 | 60  | 70     |
+| T0008 | Organize project files         | Work     | Medium   | In Progress | 2026-10-23 | 100 |        |
+| T0012 | Solve statistics worksheet     | Study    | Medium   | Completed   | 2026-10-26 | 90  | 110    |
+| T0009 | Revise pandas notes            | Study    | Low      | Completed   | 2026-10-26 | 30  | 15     |
+| T0010 | Practice Python exercises      | Study    | Low      | Pending     | 2026-10-29 | 45  |        |
+| T0016 | Complete mock test             | Study    | High     | Completed   | 2026-10-30 | 100 | 120    |
+| T0013 | Watch ML lecture               | Study    | Medium   | Completed   | 2026-10-30 | 120 | 105    |
+| T0017 | Morning walk                   | Health   | Medium   | Completed   | 2026-11-02 | 30  | 15     |
+| T0014 | Build practice chart           | Study    | Low      | Completed   | 2026-11-02 | 15  | 15     |
+| T0021 | Sleep before 11 PM             | Health   | High     | Completed   | 2026-11-06 | 120 | 105    |
+| T0018 | 30-minute workout              | Health   | Medium   | In Progress | 2026-11-06 | 45  |        |
+| T0015 | Review SQL joins               | Study    | Low      | Pending     | 2026-11-06 | 75  |        |
+| T0019 | Meal prep for week             | Health   | Low      | Completed   | 2026-11-09 | 60  | 70     |
+| T0022 | Evening stretch                | Health   | High     | Completed   | 2026-11-10 | 15  | 15     |
+| T0026 | Call family                    | Personal | High     | Completed   | 2026-11-13 | 45  | 45     |
+| T0023 | Doctor appointment             | Health   | Medium   | Completed   | 2026-11-13 | 75  | 85     |
+| T0020 | Drink 2L water                 | Health   | Low      | Pending     | 2026-11-13 | 90  |        |
+| T0027 | Clean study desk               | Personal | Medium   | Completed   | 2026-11-17 | 60  | 70     |
+| T0024 | Weekly health check            | Health   | Low      | Completed   | 2026-11-17 | 100 | 120    |
+| T0028 | Plan weekend trip              | Personal | Medium   | In Progress | 2026-11-20 | 90  |        |
+| T0025 | Update CV                      | Personal | Low      | Pending     | 2026-11-20 | 30  |        |
+| T0031 | Backup laptop                  | Personal | High     | Completed   | 2026-11-21 | 75  | 85     |
+| T0029 | Read 20 pages                  | Personal | Medium   | Completed   | 2026-11-24 | 120 | 105    |
+| T0032 | Journal for 10 minutes         | Personal | Medium   | Completed   | 2026-11-24 | 100 | 120    |
+| T0033 | Pay internet bill              | Finance  | Medium   | Completed   | 2026-11-27 | 30  | 15     |
+| T0030 | Buy groceries                  | Personal | Low      | Completed   | 2026-11-27 | 15  | 15     |
+| T0036 | Renew bus pass                 | Finance  | Low      | Completed   | 2026-11-28 | 90  | 110    |
+| T0037 | Compare insurance plans        | Finance  | Medium   | Completed   | 2026-12-01 | 120 | 105    |
+| T0034 | Track monthly expenses         | Finance  | Low      | Completed   | 2026-12-01 | 45  | 45     |
+| T0035 | Review savings goal            | Finance  | Low      | Completed   | 2026-12-04 | 60  | 70     |
+| T0038 | Set budget for month           | Finance  | Medium   | Completed   | 2026-12-05 | 15  | 15     |
+| T0039 | Check bank statement           | Finance  | Low      | Completed   | 2026-12-08 | 75  | 85     |
+| T0040 | Pay electricity bill           | Finance  | Low      | Completed   | 2026-12-12 | 100 | 120    |
++-------+--------------------------------+----------+----------+-------------+------------+-----+--------+
+
+40 task(s) shown.</pre>
+    </div>
+    <footer>Captured from the running Python application.</footer>
+  </div>
+</body>
+</html>

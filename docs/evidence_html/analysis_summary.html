@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Productivity analysis output | Python Productivity Management System</title>
+  <style>
+:root {
+  --bg: #0b1220;
+  --panel: #111b2e;
+  --panel-2: #0d1626;
+  --ink: #d8e6f5;
+  --muted: #8fa6bf;
+  --line: #22334a;
+  --green: #7bd88f;
+  --blue: #7cc4ff;
+  --amber: #f3c969;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 34px;
+  background: radial-gradient(circle at top left, #172743, var(--bg) 55%);
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+.wrap { max-width: 1500px; margin: 0 auto; }
+header { margin-bottom: 18px; }
+header h1 { margin: 0 0 6px; font-size: 27px; }
+header p { margin: 2px 0; color: var(--muted); font-size: 14px; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.badge { border: 1px solid var(--line); background: rgba(255,255,255,.04); padding: 6px 10px; border-radius: 999px; font-size: 12px; color: var(--ink); }
+.terminal {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--panel);
+  box-shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 14px;
+  background: linear-gradient(#18263c, #121e31);
+  border-bottom: 1px solid var(--line);
+}
+.dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.red { background: #ff6b6b; }
+.yellow { background: #ffd166; }
+.green { background: #6ee7a0; }
+.bar span.title { margin-left: 8px; color: var(--muted); font-size: 12px; }
+pre {
+  margin: 0;
+  padding: 20px 22px 26px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+}
+footer { margin-top: 14px; color: var(--muted); font-size: 12px; text-align: right; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Productivity analysis output</h1>
+      <p>Python Productivity Management System — captured CLI evidence</p>
+      <div class="badges">
+        <span class="badge">Somendra Mishra</span>
+        <span class="badge">Roll 2601060088</span>
+        <span class="badge">BCA (AI &amp; DS) — Section C</span>
+      </div>
+    </header>
+    <div class="terminal">
+      <div class="bar">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+        <span class="title">python main.py</span>
+      </div>
+      <pre>﻿
+--- Productivity Analysis ---
++------------------------+----------+
+| Metric                 | Value    |
++------------------------+----------+
+| Total tasks            | 40       |
+| Completed              | 32       |
+| Pending                | 5        |
+| In progress            | 3        |
+| Completion rate        | 80.0%    |
+| Overdue tasks          | 8        |
+| Overdue rate           | 20.0%    |
+| On-time rate           | 93.8%    |
+| Average turnaround     | 1.4 days |
+| Average actual minutes | 68.4 min |
+| Estimated hours        | 44.6 h   |
+| Actual hours           | 36.5 h   |
+| Productivity score     | 84.8/100 |
++------------------------+----------+
+
+Category Summary:
+Category  Total  Completed  Completion Rate %  On-time %  Overdue  Estimated Hours  Actual Hours  Avg Actual Min
+    Work      8          6               75.0      100.0        2              8.9           5.7            56.7
+   Study      8          6               75.0       83.3        2              8.9           7.2            72.5
+  Health      8          6               75.0      100.0        2              8.9           6.8            68.3
+Personal      8          6               75.0      100.0        2              8.9           7.3            73.3
+ Finance      8          8              100.0       87.5        0              8.9           9.4            70.6
+   Other      0          0                0.0        0.0        0              0.0           0.0             0.0
+
+Priority Summary:
+Priority  Total  Pending  In Progress  Completed  Completion Rate %
+    High      8        0            0          8              100.0
+  Medium     16        0            3         13               81.2
+     Low     16        5            0         11               68.8
+
+Weekly Trend:
+       Week  Created  Completed
+05 Oct 2026        4          3
+12 Oct 2026        5          4
+19 Oct 2026        5          3
+26 Oct 2026        5          3
+02 Nov 2026        4          3
+09 Nov 2026        5          4
+16 Nov 2026        5          4
+23 Nov 2026        5          5
+30 Nov 2026        2          3
+
+Insights:
+- Completion rate is 80.0% (32 of 40 tasks completed).
+- 8 task(s) are overdue, giving an overdue rate of 20.0%.
+- On-time completion rate is 93.8% (30 on time, 2 late).
+- Work is the most active category with 8 task(s).
+- Finance has the highest completion rate at 100.0%.
+- Work carries the largest estimated workload at 8.9 hour(s).
+- Weekly completions peaked in the week starting 23 Nov 2026 with 5 completed task(s).
+- High-priority tasks have a 100.0% completion rate (8 of 8).
+- Average turnaround time is 1.4 day(s), with 68.4 average actual minutes per completed task.
+- Overall productivity score: 84.8/100 (45% completion, 35% on-time performance, 20% overdue control).
+
+Charts generated:
+- Weekly Completion Trend: C:\Users\somen\OneDrive\Documents\Default Project\python-productivity-capstone\charts\completion_trend.png
+- Category Distribution: C:\Users\somen\OneDrive\Documents\Default Project\python-productivity-capstone\charts\category_distribution.png
+- Status by Priority: C:\Users\somen\OneDrive\Documents\Default Project\python-productivity-capstone\charts\priority_status.png
+- Completion Rate by Category: C:\Users\somen\OneDrive\Documents\Default Project\python-productivity-capstone\charts\completion_rate_by_category.png
+- Workload by Category: C:\Users\somen\OneDrive\Documents\Default Project\python-productivity-capstone\charts\workload_by_category.png
+
+Reports generated:
+- summary: C:\Users\somen\OneDrive\Documents\Default Project\python-productivity-capstone\reports\summary.txt
+- insights: C:\Users\somen\OneDrive\Documents\Default Project\python-productivity-capstone\reports\insights.txt
+- dashboard: C:\Users\somen\OneDrive\Documents\Default Project\python-productivity-capstone\reports\dashboard.html
+</pre>
+    </div>
+    <footer>Captured from the running Python application.</footer>
+  </div>
+</body>
+</html>

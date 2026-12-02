@@ -1,0 +1,179 @@
+﻿
+==============================================================================
+  Python Productivity Management System v1.0.0
+  Somendra Mishra | Roll 2601060088 | BCA (AI & DS) - Section C
+  https://github.com/Somendra-Mishra
+==============================================================================
+Loaded 40 task(s): 5 pending, 3 in progress, 32 completed.
+
+--- Main Menu ---
+1. Add task
+2. View / search tasks
+3. Update task
+4. Mark task complete
+5. Delete task
+6. Productivity analysis and charts
+7. Validation / exception-handling demo
+8. Run automated tests
+9. Exit
+Select an option: 
+--- View / Search Tasks ---
+1. Show all tasks
+2. Search by keyword
+3. Filter by status
+4. Filter by category
+5. Show overdue tasks
+6. Show tasks due in the next 7 days
+7. Back
+Choice: 
++-------+--------------------------------+----------+----------+-------------+------------+-----+--------+
+| ID    | Title                          | Category | Priority | Status      | Due        | Est | Actual |
++-------+--------------------------------+----------+----------+-------------+------------+-----+--------+
+| T0001 | Prepare capstone proposal      | Work     | High     | Completed   | 2026-10-09 | 30  | 15     |
+| T0002 | Submit weekly project update   | Work     | Medium   | Completed   | 2026-10-12 | 45  | 45     |
+| T0003 | Review database assignment     | Work     | Medium   | Completed   | 2026-10-15 | 60  | 70     |
+| T0006 | Update project tracker         | Work     | High     | Completed   | 2026-10-16 | 15  | 15     |
+| T0007 | Write client email             | Work     | Medium   | Completed   | 2026-10-19 | 75  | 85     |
+| T0004 | Prepare presentation slides    | Work     | Low      | Completed   | 2026-10-19 | 90  | 110    |
+| T0005 | Attend team stand-up           | Work     | Low      | Pending     | 2026-10-22 | 120 |        |
+| T0011 | Read data visualization cha... | Study    | High     | Completed   | 2026-10-23 | 60  | 70     |
+| T0008 | Organize project files         | Work     | Medium   | In Progress | 2026-10-23 | 100 |        |
+| T0012 | Solve statistics worksheet     | Study    | Medium   | Completed   | 2026-10-26 | 90  | 110    |
+| T0009 | Revise pandas notes            | Study    | Low      | Completed   | 2026-10-26 | 30  | 15     |
+| T0010 | Practice Python exercises      | Study    | Low      | Pending     | 2026-10-29 | 45  |        |
+| T0016 | Complete mock test             | Study    | High     | Completed   | 2026-10-30 | 100 | 120    |
+| T0013 | Watch ML lecture               | Study    | Medium   | Completed   | 2026-10-30 | 120 | 105    |
+| T0017 | Morning walk                   | Health   | Medium   | Completed   | 2026-11-02 | 30  | 15     |
+| T0014 | Build practice chart           | Study    | Low      | Completed   | 2026-11-02 | 15  | 15     |
+| T0021 | Sleep before 11 PM             | Health   | High     | Completed   | 2026-11-06 | 120 | 105    |
+| T0018 | 30-minute workout              | Health   | Medium   | In Progress | 2026-11-06 | 45  |        |
+| T0015 | Review SQL joins               | Study    | Low      | Pending     | 2026-11-06 | 75  |        |
+| T0019 | Meal prep for week             | Health   | Low      | Completed   | 2026-11-09 | 60  | 70     |
+| T0022 | Evening stretch                | Health   | High     | Completed   | 2026-11-10 | 15  | 15     |
+| T0026 | Call family                    | Personal | High     | Completed   | 2026-11-13 | 45  | 45     |
+| T0023 | Doctor appointment             | Health   | Medium   | Completed   | 2026-11-13 | 75  | 85     |
+| T0020 | Drink 2L water                 | Health   | Low      | Pending     | 2026-11-13 | 90  |        |
+| T0027 | Clean study desk               | Personal | Medium   | Completed   | 2026-11-17 | 60  | 70     |
+| T0024 | Weekly health check            | Health   | Low      | Completed   | 2026-11-17 | 100 | 120    |
+| T0028 | Plan weekend trip              | Personal | Medium   | In Progress | 2026-11-20 | 90  |        |
+| T0025 | Update CV                      | Personal | Low      | Pending     | 2026-11-20 | 30  |        |
+| T0031 | Backup laptop                  | Personal | High     | Completed   | 2026-11-21 | 75  | 85     |
+| T0029 | Read 20 pages                  | Personal | Medium   | Completed   | 2026-11-24 | 120 | 105    |
+| T0032 | Journal for 10 minutes         | Personal | Medium   | Completed   | 2026-11-24 | 100 | 120    |
+| T0033 | Pay internet bill              | Finance  | Medium   | Completed   | 2026-11-27 | 30  | 15     |
+| T0030 | Buy groceries                  | Personal | Low      | Completed   | 2026-11-27 | 15  | 15     |
+| T0036 | Renew bus pass                 | Finance  | Low      | Completed   | 2026-11-28 | 90  | 110    |
+| T0037 | Compare insurance plans        | Finance  | Medium   | Completed   | 2026-12-01 | 120 | 105    |
+| T0034 | Track monthly expenses         | Finance  | Low      | Completed   | 2026-12-01 | 45  | 45     |
+| T0035 | Review savings goal            | Finance  | Low      | Completed   | 2026-12-04 | 60  | 70     |
+| T0038 | Set budget for month           | Finance  | Medium   | Completed   | 2026-12-05 | 15  | 15     |
+| T0039 | Check bank statement           | Finance  | Low      | Completed   | 2026-12-08 | 75  | 85     |
+| T0040 | Pay electricity bill           | Finance  | Low      | Completed   | 2026-12-12 | 100 | 120    |
++-------+--------------------------------+----------+----------+-------------+------------+-----+--------+
+
+40 task(s) shown.
+
+Press Enter to continue...
+--- View / Search Tasks ---
+1. Show all tasks
+2. Search by keyword
+3. Filter by status
+4. Filter by category
+5. Show overdue tasks
+6. Show tasks due in the next 7 days
+7. Back
+Choice: 
+--- Main Menu ---
+1. Add task
+2. View / search tasks
+3. Update task
+4. Mark task complete
+5. Delete task
+6. Productivity analysis and charts
+7. Validation / exception-handling demo
+8. Run automated tests
+9. Exit
+Select an option: 
+--- Productivity Analysis ---
++------------------------+----------+
+| Metric                 | Value    |
++------------------------+----------+
+| Total tasks            | 40       |
+| Completed              | 32       |
+| Pending                | 5        |
+| In progress            | 3        |
+| Completion rate        | 80.0%    |
+| Overdue tasks          | 8        |
+| Overdue rate           | 20.0%    |
+| On-time rate           | 93.8%    |
+| Average turnaround     | 1.4 days |
+| Average actual minutes | 68.4 min |
+| Estimated hours        | 44.6 h   |
+| Actual hours           | 36.5 h   |
+| Productivity score     | 84.8/100 |
++------------------------+----------+
+
+Category Summary:
+Category  Total  Completed  Completion Rate %  On-time %  Overdue  Estimated Hours  Actual Hours  Avg Actual Min
+    Work      8          6               75.0      100.0        2              8.9           5.7            56.7
+   Study      8          6               75.0       83.3        2              8.9           7.2            72.5
+  Health      8          6               75.0      100.0        2              8.9           6.8            68.3
+Personal      8          6               75.0      100.0        2              8.9           7.3            73.3
+ Finance      8          8              100.0       87.5        0              8.9           9.4            70.6
+   Other      0          0                0.0        0.0        0              0.0           0.0             0.0
+
+Priority Summary:
+Priority  Total  Pending  In Progress  Completed  Completion Rate %
+    High      8        0            0          8              100.0
+  Medium     16        0            3         13               81.2
+     Low     16        5            0         11               68.8
+
+Weekly Trend:
+       Week  Created  Completed
+05 Oct 2026        4          3
+12 Oct 2026        5          4
+19 Oct 2026        5          3
+26 Oct 2026        5          3
+02 Nov 2026        4          3
+09 Nov 2026        5          4
+16 Nov 2026        5          4
+23 Nov 2026        5          5
+30 Nov 2026        2          3
+
+Insights:
+- Completion rate is 80.0% (32 of 40 tasks completed).
+- 8 task(s) are overdue, giving an overdue rate of 20.0%.
+- On-time completion rate is 93.8% (30 on time, 2 late).
+- Work is the most active category with 8 task(s).
+- Finance has the highest completion rate at 100.0%.
+- Work carries the largest estimated workload at 8.9 hour(s).
+- Weekly completions peaked in the week starting 23 Nov 2026 with 5 completed task(s).
+- High-priority tasks have a 100.0% completion rate (8 of 8).
+- Average turnaround time is 1.4 day(s), with 68.4 average actual minutes per completed task.
+- Overall productivity score: 84.8/100 (45% completion, 35% on-time performance, 20% overdue control).
+
+Charts generated:
+- Weekly Completion Trend: C:\Users\somen\OneDrive\Documents\Default Project\python-productivity-capstone\charts\completion_trend.png
+- Category Distribution: C:\Users\somen\OneDrive\Documents\Default Project\python-productivity-capstone\charts\category_distribution.png
+- Status by Priority: C:\Users\somen\OneDrive\Documents\Default Project\python-productivity-capstone\charts\priority_status.png
+- Completion Rate by Category: C:\Users\somen\OneDrive\Documents\Default Project\python-productivity-capstone\charts\completion_rate_by_category.png
+- Workload by Category: C:\Users\somen\OneDrive\Documents\Default Project\python-productivity-capstone\charts\workload_by_category.png
+
+Reports generated:
+- summary: C:\Users\somen\OneDrive\Documents\Default Project\python-productivity-capstone\reports\summary.txt
+- insights: C:\Users\somen\OneDrive\Documents\Default Project\python-productivity-capstone\reports\insights.txt
+- dashboard: C:\Users\somen\OneDrive\Documents\Default Project\python-productivity-capstone\reports\dashboard.html
+
+Press Enter to continue...
+--- Main Menu ---
+1. Add task
+2. View / search tasks
+3. Update task
+4. Mark task complete
+5. Delete task
+6. Productivity analysis and charts
+7. Validation / exception-handling demo
+8. Run automated tests
+9. Exit
+Select an option: 
+Goodbye. Keep tracking your productivity.

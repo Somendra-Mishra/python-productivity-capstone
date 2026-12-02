@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automated test results | Python Productivity Management System</title>
+  <style>
+:root {
+  --bg: #0b1220;
+  --panel: #111b2e;
+  --panel-2: #0d1626;
+  --ink: #d8e6f5;
+  --muted: #8fa6bf;
+  --line: #22334a;
+  --green: #7bd88f;
+  --blue: #7cc4ff;
+  --amber: #f3c969;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 34px;
+  background: radial-gradient(circle at top left, #172743, var(--bg) 55%);
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+.wrap { max-width: 1500px; margin: 0 auto; }
+header { margin-bottom: 18px; }
+header h1 { margin: 0 0 6px; font-size: 27px; }
+header p { margin: 2px 0; color: var(--muted); font-size: 14px; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.badge { border: 1px solid var(--line); background: rgba(255,255,255,.04); padding: 6px 10px; border-radius: 999px; font-size: 12px; color: var(--ink); }
+.terminal {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--panel);
+  box-shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 14px;
+  background: linear-gradient(#18263c, #121e31);
+  border-bottom: 1px solid var(--line);
+}
+.dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.red { background: #ff6b6b; }
+.yellow { background: #ffd166; }
+.green { background: #6ee7a0; }
+.bar span.title { margin-left: 8px; color: var(--muted); font-size: 12px; }
+pre {
+  margin: 0;
+  padding: 20px 22px 26px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+}
+footer { margin-top: 14px; color: var(--muted); font-size: 12px; text-align: right; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Automated test results</h1>
+      <p>Python Productivity Management System — captured CLI evidence</p>
+      <div class="badges">
+        <span class="badge">Somendra Mishra</span>
+        <span class="badge">Roll 2601060088</span>
+        <span class="badge">BCA (AI &amp; DS) — Section C</span>
+      </div>
+    </header>
+    <div class="terminal">
+      <div class="bar">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+        <span class="title">python main.py</span>
+      </div>
+      <pre>test_category_summary (test_analytics.AnalyticsTests.test_category_summary) ... ok
+test_charts_and_reports_are_generated (test_analytics.AnalyticsTests.test_charts_and_reports_are_generated) ... ok
+test_empty_analysis_is_safe (test_analytics.AnalyticsTests.test_empty_analysis_is_safe) ... ok
+test_empty_charts_are_generated_without_crashing (test_analytics.AnalyticsTests.test_empty_charts_are_generated_without_crashing) ... ok
+test_insights_are_meaningful (test_analytics.AnalyticsTests.test_insights_are_meaningful) ... ok
+test_priority_summary (test_analytics.AnalyticsTests.test_priority_summary) ... ok
+test_summary_metrics (test_analytics.AnalyticsTests.test_summary_metrics) ... ok
+test_weekly_trend (test_analytics.AnalyticsTests.test_weekly_trend) ... ok
+test_backup_is_created_on_overwrite (test_storage.StorageTests.test_backup_is_created_on_overwrite) ... ok
+test_bad_row_is_skipped (test_storage.StorageTests.test_bad_row_is_skipped) ... Row 3 skipped: Created date must use the YYYY-MM-DD format.
+ok
+test_missing_file_is_created_with_header (test_storage.StorageTests.test_missing_file_is_created_with_header) ... ok
+test_round_trip (test_storage.StorageTests.test_round_trip) ... ok
+test_save_raw_rows (test_storage.StorageTests.test_save_raw_rows) ... ok
+test_actual_minutes_boundary (test_task_manager.TaskManagerTests.test_actual_minutes_boundary) ... ok
+test_add_task_and_auto_priority (test_task_manager.TaskManagerTests.test_add_task_and_auto_priority) ... ok
+test_auto_priority_boundaries (test_task_manager.TaskManagerTests.test_auto_priority_boundaries) ... ok
+test_completed_task_requires_completion_date (test_task_manager.TaskManagerTests.test_completed_task_requires_completion_date) ... ok
+test_completion_date_cannot_be_future (test_task_manager.TaskManagerTests.test_completion_date_cannot_be_future) ... ok
+test_completion_date_cannot_precede_creation (test_task_manager.TaskManagerTests.test_completion_date_cannot_precede_creation) ... ok
+test_delete_missing_task (test_task_manager.TaskManagerTests.test_delete_missing_task) ... ok
+test_delete_task (test_task_manager.TaskManagerTests.test_delete_task) ... ok
+test_due_date_before_created_date_is_rejected (test_task_manager.TaskManagerTests.test_due_date_before_created_date_is_rejected) ... ok
+test_empty_title_is_rejected (test_task_manager.TaskManagerTests.test_empty_title_is_rejected) ... ok
+test_estimated_minutes_boundaries (test_task_manager.TaskManagerTests.test_estimated_minutes_boundaries) ... ok
+test_ids_increment (test_task_manager.TaskManagerTests.test_ids_increment) ... ok
+test_invalid_category_is_rejected (test_task_manager.TaskManagerTests.test_invalid_category_is_rejected) ... ok
+test_invalid_date_is_rejected (test_task_manager.TaskManagerTests.test_invalid_date_is_rejected) ... ok
+test_invalid_priority_is_rejected (test_task_manager.TaskManagerTests.test_invalid_priority_is_rejected) ... ok
+test_long_title_is_rejected (test_task_manager.TaskManagerTests.test_long_title_is_rejected) ... ok
+test_manual_priority_is_preserved (test_task_manager.TaskManagerTests.test_manual_priority_is_preserved) ... ok
+test_mark_completed (test_task_manager.TaskManagerTests.test_mark_completed) ... ok
+test_mark_completed_defaults_actual_to_estimate (test_task_manager.TaskManagerTests.test_mark_completed_defaults_actual_to_estimate) ... ok
+test_overdue_and_due_soon_filters (test_task_manager.TaskManagerTests.test_overdue_and_due_soon_filters) ... ok
+test_persistence_round_trip (test_task_manager.TaskManagerTests.test_persistence_round_trip) ... ok
+test_search_keyword_and_filters (test_task_manager.TaskManagerTests.test_search_keyword_and_filters) ... ok
+test_tag_validation (test_task_manager.TaskManagerTests.test_tag_validation) ... ok
+test_update_auto_priority_when_due_date_changes (test_task_manager.TaskManagerTests.test_update_auto_priority_when_due_date_changes) ... ok
+test_update_fields (test_task_manager.TaskManagerTests.test_update_fields) ... ok
+test_update_missing_task (test_task_manager.TaskManagerTests.test_update_missing_task) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 3.219s
+
+OK
+</pre>
+    </div>
+    <footer>Captured from the running Python application.</footer>
+  </div>
+</body>
+</html>

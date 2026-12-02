@@ -1,0 +1,101 @@
+﻿
+==========================================================================
+SCRIPTED APPLICATION WALKTHROUGH
+==========================================================================
+
+STEP 1: Add tasks with automatic priority
+  Added T0001: Review capstone report [High, Pending]
+  Added T0002: Revise pandas notes [Medium, Pending]
+  Added T0003: Morning walk [Low, Pending]
+  Added T0004: Pay internet bill [High, Pending]
+  Added T0005: Update CV [High, Pending]
+
+STEP 2: Display all tasks
++-------+------------------------+----------+----------+---------+------------+-----+--------+
+| ID    | Title                  | Category | Priority | Status  | Due        | Est | Actual |
++-------+------------------------+----------+----------+---------+------------+-----+--------+
+| T0005 | Update CV              | Personal | High     | Pending | 2026-12-01 | 45  |        |
+| T0001 | Review capstone report | Work     | High     | Pending | 2026-12-03 | 90  |        |
+| T0004 | Pay internet bill      | Finance  | High     | Pending | 2026-12-04 | 15  |        |
+| T0002 | Revise pandas notes    | Study    | Medium   | Pending | 2026-12-07 | 60  |        |
+| T0003 | Morning walk           | Health   | Low      | Pending | 2026-12-12 | 30  |        |
++-------+------------------------+----------+----------+---------+------------+-----+--------+
+
+STEP 3: Search for 'pandas'
++-------+---------------------+----------+----------+---------+------------+-----+--------+
+| ID    | Title               | Category | Priority | Status  | Due        | Est | Actual |
++-------+---------------------+----------+----------+---------+------------+-----+--------+
+| T0002 | Revise pandas notes | Study    | Medium   | Pending | 2026-12-07 | 60  |        |
++-------+---------------------+----------+----------+---------+------------+-----+--------+
+
+STEP 4: Update a task
+  T0002 due date changed to 2026-12-05; auto priority is Medium.
+
+STEP 5: Mark a task complete
+  T0001 completed on 2026-12-02 with 75 actual minutes.
+
+STEP 6: Delete a task
+  Deleted T0004: Pay internet bill
+
+STEP 7: Task counts
+  Total: 4
+  Pending: 3
+  In Progress: 0
+  Completed: 1
+
+STEP 8: Productivity analysis
+  Completion rate: 25.0%
+  On-time rate: 100.0%
+  Overdue tasks: 1
+  Productivity score: 61.2/100
+
+  Insights:
+  - Completion rate is 25.0% (1 of 4 tasks completed).
+  - 1 task(s) are overdue, giving an overdue rate of 25.0%.
+  - On-time completion rate is 100.0% (1 on time, 0 late).
+  - Work is the most active category with 1 task(s).
+  - Work has the highest completion rate at 100.0%.
+  - Work carries the largest estimated workload at 1.5 hour(s).
+  - Weekly completions peaked in the week starting 30 Nov 2026 with 1 completed task(s).
+  - High-priority tasks have a 50.0% completion rate (1 of 2).
+  - Average turnaround time is 0.0 day(s), with 75.0 average actual minutes per completed task.
+  - Overall productivity score: 61.2/100 (45% completion, 35% on-time performance, 20% overdue control).
+
+  Charts generated: 5
+  - Weekly Completion Trend: completion_trend.png
+  - Category Distribution: category_distribution.png
+  - Status by Priority: priority_status.png
+  - Completion Rate by Category: completion_rate_by_category.png
+  - Workload by Category: workload_by_category.png
+
+==========================================================================
+VALIDATION AND EXCEPTION-HANDLING DEMONSTRATION
+==========================================================================
+[HANDLED] Empty title is rejected -> Title cannot be empty.
+[HANDLED] Invalid date format is rejected -> Due date is not a valid calendar date: 2026-02-30
+[HANDLED] Invalid category is rejected -> Category must be one of: Work, Study, Health, Personal, Finance, Other.
+[HANDLED] Estimated minutes below boundary is rejected -> Estimated minutes must be between 1 and 1440.
+[HANDLED] Estimated minutes above boundary is rejected -> Estimated minutes must be between 1 and 1440.
+[HANDLED] Completed task without completion date is rejected -> Completed tasks require a completed date.
+[HANDLED] Missing task update is handled -> Task 'T9999' was not found.
+[HANDLED] Missing task delete is handled -> Task 'T9999' was not found.
+
+Auto-priority boundary rules:
+  Due in  0 day(s) -> High
+  Due in  1 day(s) -> High
+  Due in  2 day(s) -> High
+  Due in  3 day(s) -> Medium
+  Due in  7 day(s) -> Medium
+  Due in  8 day(s) -> Low
+
+Boundary values that are accepted:
+  [PASS] 1 minutes accepted as T0006
+  [PASS] 1440 minutes accepted as T0007
+
+==========================================================================
+CORRUPTED CSV ROW HANDLING
+==========================================================================
+Loaded valid rows: 1
+[HANDLED] Row 3 skipped: Created date must use the YYYY-MM-DD format.
+
+Scripted demo completed. Active task data was not modified.
