@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-APP_NAME = "Python Productivity Management System"
+APP_NAME = "KaryaDrishti"
 APP_VERSION = "1.0.0"
 
 STUDENT_NAME = "Somendra Mishra"

@@ -22,7 +22,7 @@ ASSETS = DOCS / "report_assets"
 SCREENSHOTS = DOCS / "screenshots"
 CHARTS = ROOT / "charts"
 OUT_DIR = Path(r"C:\Users\somen\OneDrive\Desktop\python.capstone")
-OUT_PDF = OUT_DIR / "Somendra_Mishra_2601060088_Capstone_Report.pdf"
+OUT_PDF = OUT_DIR / "Somendra_Mishra_2601060088_KaryaDrishti_Full_Report.pdf"
 REPORT_HTML = DOCS / "submission_report.html"
 
 STUDENT = "Somendra Mishra"
@@ -603,7 +603,7 @@ def build_html(pages: dict[str, str]) -> str:
     <div class="cs-rule"></div>
   </div>
   <div class="cs-middle">
-    <h1>Python Productivity Management System</h1>
+    <h1>KaryaDrishti</h1>
     <div class="cs-sub">Design, implementation and analysis of a task management and productivity insights application</div>
   </div>
   <div class="cs-details">
@@ -648,7 +648,7 @@ def build_html(pages: dict[str, str]) -> str:
   <div class="front-kicker">Capstone Project Report</div>
   <h1 class="front-title">Abstract</h1>
   <p class="lead">A single Python application that turns simple task records into measurable productivity insight.</p>
-  <p>The <strong>Python Productivity Management System</strong> is a menu-driven application for recording tasks, tracking completion and understanding productivity patterns. It was developed as a capstone project to demonstrate the complete lifecycle of a Python data application: requirements, design, implementation, analysis, testing and documentation.</p>
+  <p>The <strong>KaryaDrishti</strong> is a menu-driven application for recording tasks, tracking completion and understanding productivity patterns. It was developed as a capstone project to demonstrate the complete lifecycle of a Python data application: requirements, design, implementation, analysis, testing and documentation.</p>
   <p>Tasks are stored in a UTF-8 CSV file and managed through add, view, search, update, complete and delete operations. The system validates dates, categories, priorities, statuses and effort values, and it handles malformed rows and missing files without crashing. Pandas is used to clean the data, derive completion and overdue flags, and calculate metrics such as completion rate, on-time rate, average turnaround, estimated and actual workload, and a weighted productivity score. Matplotlib produces five labelled charts, and a self-contained HTML dashboard combines the metrics, insights, charts and summary tables.</p>
   <p>A deterministic dataset of 40 tasks across six categories and nine weeks is included for reproducibility. On this dataset the application reports 32 completed tasks (80.0%), an on-time rate of 93.8%, eight overdue tasks (20.0%) and a productivity score of 84.8 out of 100. The project includes 39 automated tests, captured console traces, screenshots and this PDF report.</p>
   <p>The result is a reproducible example of how a small Python application can combine file-based storage, data analysis and visual communication to support better personal planning.</p>
@@ -1262,7 +1262,7 @@ overdue_rate = _percent(int(overdue_mask.sum()), total)''')}
 ], widths=["34%", "66%"])}
 
 <h2>7.5 Conclusion</h2>
-<p>The Python Productivity Management System meets the capstone requirements in one integrated application. It manages tasks, stores records in CSV, validates input, handles expected errors, analyses productivity with Pandas and generates labelled visual insights with Matplotlib. On the sample dataset it reports an 80.0% completion rate, a 93.8% on-time rate and a productivity score of 84.8 out of 100. The project includes automated tests, sample records, screenshots, charts, output traces and documentation, making the results reproducible and easy to demonstrate.</p>""")
+<p>The KaryaDrishti meets the capstone requirements in one integrated application. It manages tasks, stores records in CSV, validates input, handles expected errors, analyses productivity with Pandas and generates labelled visual insights with Matplotlib. On the sample dataset it reports an 80.0% completion rate, a 93.8% on-time rate and a productivity score of 84.8 out of 100. The project includes automated tests, sample records, screenshots, charts, output traces and documentation, making the results reproducible and easy to demonstrate.</p>""")
 
     # ------------------------------------------------------------- references
     H.append(f"""
@@ -1466,7 +1466,7 @@ def stamp_pdf(source: Path, destination: Path, ch1: int) -> None:
         )
         label = roman(index) if index < ch1 else str(index - ch1 + 1)
         left_text = f"{STUDENT}  |  {ROLL}"
-        center_text = "Python Productivity Management System"
+        center_text = "KaryaDrishti"
         right_text = f"Page {label}"
 
         page.insert_text(
@@ -1486,11 +1486,11 @@ def stamp_pdf(source: Path, destination: Path, ch1: int) -> None:
 
     document.set_metadata(
         {
-            "title": "Python Productivity Management System — Capstone Report",
+            "title": "KaryaDrishti — Capstone Report",
             "author": STUDENT,
             "subject": "Capstone project report: task management, Pandas analysis and Matplotlib visualisation",
             "keywords": "Python, Pandas, Matplotlib, CSV, task management, productivity",
-            "creator": "Python Productivity Management System",
+            "creator": "KaryaDrishti",
         }
     )
     document.save(destination, garbage=4, deflate=True)
@@ -1520,8 +1520,8 @@ def main() -> None:
     stamp_pdf(pass2, OUT_PDF, ch1)
 
     # Keep a copy in the repository documentation folder.
-    shutil.copy2(OUT_PDF, DOCS / "Capstone_Report.pdf")
-    print(f"[OK] Repository copy: {DOCS / 'Capstone_Report.pdf'}")
+    shutil.copy2(OUT_PDF, DOCS / "KaryaDrishti_Full_Report.pdf")
+    print(f"[OK] Repository copy: {DOCS / 'KaryaDrishti_Full_Report.pdf'}")
 
 
 if __name__ == "__main__":

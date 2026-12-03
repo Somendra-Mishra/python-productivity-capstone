@@ -69,7 +69,7 @@ def build_html() -> str:
     cover = f"""
     <div class="cover">
       <div class="eyebrow">Python Capstone Project</div>
-      <h1>Python Productivity Management System</h1>
+      <h1>KaryaDrishti</h1>
       <div class="subtitle">Task Management, Productivity Analysis and Visual Insights</div>
       <div class="details">
         <div><strong>Student</strong><br>{STUDENT_NAME}</div>

@@ -1,4 +1,4 @@
-"""Single entry point for the Python Productivity Management System."""
+"""Single entry point for the KaryaDrishti."""
 
 from __future__ import annotations
 

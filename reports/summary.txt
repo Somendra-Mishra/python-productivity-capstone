@@ -1,11 +1,11 @@
 ==============================================================================
-PYTHON PRODUCTIVITY MANAGEMENT SYSTEM
+KARYADRISHTI
 ==============================================================================
 Student      : Somendra Mishra
 Roll number  : 2601060088
 Course       : BCA (AI & DS)
 Section      : C
-Generated at : 02 Dec 2026, 07:41 PM
+Generated at : 03 Dec 2026, 07:16 AM
 
 1. OVERALL PRODUCTIVITY METRICS
 ------------------------------------------------------------------------------

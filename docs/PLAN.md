@@ -1,6 +1,6 @@
 # Phase 1 — Task Management Design and Planning
 
-**Project:** Python Productivity Management System  
+**Project:** KaryaDrishti  
 **Student:** Somendra Mishra  
 **Roll No.:** 2601060088  
 **Course:** BCA (AI & DS) — Section C

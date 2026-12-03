@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>KaryaDrishti — Capstone Report</title>
+<style>
+@page { size: A4; margin: 18mm 17mm 16mm 17mm; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0;
+  color: #1a1a1a;
+  font-family: "Segoe UI", "Calibri", Arial, sans-serif;
+  font-size: 10.2pt;
+  line-height: 1.5;
+}
+p { margin: 0 0 6pt; text-align: justify; }
+h1, h2, h3 {
+  font-family: "Segoe UI Semibold", "Segoe UI", Arial, sans-serif;
+  color: #1a1a1a;
+}
+h1.chapter {
+  font-size: 20pt;
+  margin: 0 0 4mm;
+  padding-bottom: 2.4mm;
+  border-bottom: 1.8pt solid #444444;
+  page-break-before: always;
+}
+h1.chapter .num { color: #555555; margin-right: 3mm; }
+h1.front-title {
+  font-size: 22pt;
+  margin: 0 0 5mm;
+  padding-bottom: 2.4mm;
+  border-bottom: 1.8pt solid #444444;
+}
+h2 { font-size: 12.8pt; margin: 5.5mm 0 2.2mm; page-break-after: avoid; }
+h3 { font-size: 11pt; margin: 4mm 0 1.6mm; color: #333333; page-break-after: avoid; }
+ul, ol { margin: 0 0 6pt 3mm; padding-left: 4.5mm; }
+li { margin-bottom: 1.8pt; }
+strong { color: #111111; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2mm 0 4mm;
+  font-size: 8.5pt;
+  page-break-inside: avoid;
+}
+thead { display: table-header-group; }
+th { background: #ececec; color: #1a1a1a; text-align: left; font-weight: 600; }
+th, td { border: 0.6pt solid #cccccc; padding: 1.8mm 2mm; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #f7f7f7; }
+caption { caption-side: top; text-align: left; font-size: 8.7pt; color: #555555; padding-bottom: 1.5mm; }
+.tbl-label { color: #1a1a1a; font-weight: 700; }
+figure { margin: 2.5mm 0 4mm; page-break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; border: 0.6pt solid #d0d0d0; }
+figcaption { font-size: 8.6pt; color: #555555; margin-top: 1.5mm; text-align: center; }
+.fig-label { color: #1a1a1a; font-weight: 700; }
+.code {
+  background: #1b1b1b;
+  color: #ededed;
+  border-radius: 1.4mm;
+  padding: 2.6mm 3.6mm;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 8pt;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  page-break-inside: avoid;
+  margin: 2mm 0 4mm;
+}
+.note {
+  background: #f2f2f2;
+  border-left: 3pt solid #444444;
+  padding: 2.6mm 3.6mm;
+  margin: 2.5mm 0 4mm;
+  font-size: 9.2pt;
+  page-break-inside: avoid;
+}
+.kpi-grid { display: flex; gap: 2.4mm; margin: 2.5mm 0 4mm; }
+.kpi {
+  flex: 1;
+  border: 0.6pt solid #d0d0d0;
+  border-top: 2.2pt solid #444444;
+  background: #fbfbfb;
+  padding: 2.2mm 2.6mm;
+}
+.kpi .label { font-size: 7pt; letter-spacing: 0.05em; text-transform: uppercase; color: #777777; }
+.kpi .value { font-size: 14pt; font-weight: 700; color: #111111; line-height: 1.2; }
+.kpi .sub { font-size: 7.4pt; color: #777777; }
+.anchor { font-size: 1px; color: #ffffff; line-height: 0; letter-spacing: 0; }
+.front { page-break-after: always; }
+.keep { page-break-inside: avoid; }
+.small { font-size: 8.4pt; color: #666666; }
+.center { text-align: center; }
+.cover-simple {
+  height: 255mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10mm 4mm;
+  page-break-after: always;
+}
+.cs-top { text-align: center; }
+.cs-kicker { font-size: 9pt; letter-spacing: 0.18em; text-transform: uppercase; color: #555555; font-weight: 700; }
+.cs-rule { width: 40mm; height: 1.2pt; background: #444444; margin: 4mm auto 0; }
+.cs-middle { text-align: center; margin-top: 4mm; }
+.cs-middle h1 { font-size: 30pt; line-height: 1.14; margin: 0 0 5mm; border: 0; color: #111111; }
+.cs-sub { font-size: 11.8pt; line-height: 1.5; color: #444444; max-width: 132mm; margin: 0 auto; }
+.cs-details { width: 124mm; margin: 0 auto; }
+.cs-details table { width: 100%; margin: 0; font-size: 10.4pt; }
+.cs-details td { border: 0; padding: 1.7mm 0; vertical-align: top; }
+.cs-details tbody tr:nth-child(even) td { background: transparent; }
+.cs-details td:first-child { width: 38mm; color: #666666; }
+.cs-bottom {
+  text-align: center;
+  font-size: 9.4pt;
+  color: #555555;
+  border-top: 0.8pt solid #bbbbbb;
+  padding-top: 4mm;
+}
+.toc-row { display: flex; align-items: baseline; gap: 2mm; margin-bottom: 0.6mm; }
+.toc-l1 { font-size: 9.6pt; font-weight: 600; color: #1a1a1a; margin-top: 1.4mm; }
+.toc-l2 { font-size: 8.8pt; color: #444444; margin-left: 7mm; }
+.toc-title { max-width: 150mm; }
+.toc-dots { flex: 1; border-bottom: 0.7pt dotted #bbbbbb; margin: 0 2mm 1.3mm; }
+.toc-page { width: 12mm; text-align: right; font-variant-numeric: tabular-nums; }
+.arch { margin: 2.5mm 0 4mm; page-break-inside: avoid; }
+.arch-layer {
+  border: 0.8pt solid #cccccc;
+  border-left: 3.6pt solid #444444;
+  background: #f8f8f8;
+  padding: 2.4mm 3.6mm;
+  border-radius: 1.2mm;
+}
+.arch-layer.alt { background: #f3f3f3; }
+.arch-layer.data { background: #eeeeee; }
+.arch-name { font-weight: 700; color: #1a1a1a; font-size: 9.6pt; }
+.arch-files { font-family: Consolas, "Courier New", monospace; font-size: 7.8pt; color: #666666; margin-top: 0.6mm; }
+.arch-arrow { text-align: center; color: #444444; font-size: 9pt; margin: 0.8mm 0; }
+</style></head><body>
+
+<div class="cover-simple">
+  <div class="cs-top">
+    <div class="cs-kicker">Capstone Project Report</div>
+    <div class="cs-rule"></div>
+  </div>
+  <div class="cs-middle">
+    <h1>KaryaDrishti</h1>
+    <div class="cs-sub">A Python task management and productivity analysis application</div>
+  </div>
+  <div class="cs-details">
+    <table>
+      <tr><td>Submitted by</td><td><strong>Somendra Mishra</strong></td></tr>
+      <tr><td>Roll Number</td><td>2601060088</td></tr>
+      <tr><td>Course</td><td>Bachelor of Computer Applications (Artificial Intelligence and Data Science)</td></tr>
+      <tr><td>Section</td><td>C</td></tr>
+      <tr><td>Academic Year</td><td>2026&ndash;27</td></tr>
+      <tr><td>Department</td><td>Computer Applications</td></tr>
+      <tr><td>Repository</td><td>github.com/Somendra-Mishra/python-productivity-capstone</td></tr>
+    </table>
+  </div>
+  <div class="cs-bottom">Submitted in partial fulfilment of the requirements for the award of the degree of Bachelor of Computer Applications</div>
+</div>
+
+<section class="front">
+  <span class="anchor">ANCHTOC</span>
+  <h1 class="front-title">Table of Contents</h1>
+  <div class="toc-row toc-l1"><span class="toc-title">Abstract</span><span class="toc-dots"></span><span class="toc-page">3</span></div>
+<div class="toc-row toc-l1"><span class="toc-title">1. Introduction</span><span class="toc-dots"></span><span class="toc-page">4</span></div>
+<div class="toc-row toc-l2"><span class="toc-title">1.1 Background and Problem</span><span class="toc-dots"></span><span class="toc-page">4</span></div>
+<div class="toc-row toc-l2"><span class="toc-title">1.2 Objectives</span><span class="toc-dots"></span><span class="toc-page">4</span></div>
+<div class="toc-row toc-l2"><span class="toc-title">1.3 Scope</span><span class="toc-dots"></span><span class="toc-page">4</span></div>
+<div class="toc-row toc-l2"><span class="toc-title">1.4 Methodology</span><span class="toc-dots"></span><span class="toc-page">5</span></div>
+<div class="toc-row toc-l2"><span class="toc-title">1.5 Organisation of the Report</span><span class="toc-dots"></span><span class="toc-page">5</span></div>
+<div class="toc-row toc-l2"><span class="toc-title">1.6 Expected Outcomes</span><span class="toc-dots"></span><span class="toc-page">5</span></div>
+<div class="toc-row toc-l1"><span class="toc-title">2. Requirement Analysis</span><span class="toc-dots"></span><span class="toc-page">6</span></div>
+<div class="toc-row toc-l2"><span class="toc-title">2.1 Existing Systems</span><span class="toc-dots"></span><span class="toc-page">6</span></div>
+<div class="toc-row toc-l2"><span class="toc-title">2.2 Functional Requirements</span><span class="toc-dots"></span><span class="toc-page">6</span></div>
+<div class="toc-row toc-l2"><span class="toc-title">2.3 Non-Functional Requirements</span><span class="toc-dots"></span><span class="toc-page">7</span></div>
+<div class="toc-row toc-l2"><span class="toc-title">2.4 Platform Requirements</span><span class="toc-dots"></span><span class="toc-page">7</span></div>
+<div class="toc-row toc-l1"><span class="toc-title">3. System Design</span><span class="toc-dots"></span><span class="toc-page">8</span></div>
+<div class="toc-row toc-l2"><span class="toc-title">3.1 Architecture</span><span class="toc-dots"></span><span class="toc-page">8</span></div>
+<div class="toc-row toc-l2"><span class="toc-title">3.2 Modules</span><span class="toc-dots"></span><span class="toc-page">8</span></div>
+<div class="toc-row toc-l2"><span class="toc-title">3.3 Data Model</span><span class="toc-dots"></span><span class="toc-page">9</span></div>
+<div class="toc-row toc-l2"><span class="toc-title">3.4 Priority and Storage</span><span class="toc-dots"></span><span class="toc-page">9</span></div>
+<div class="toc-row toc-l1"><span class="toc-title">4. Implementation</span><span class="toc-dots"></span><span class="toc-page">10</span></div>
+<div class="toc-row toc-l2"><span class="toc-title">4.1 Technology and Structure</span><span class="toc-dots"></span><span class="toc-page">10</span></div>
+<div class="toc-row toc-l2"><span class="toc-title">4.2 Task Management Screens</span><span class="toc-dots"></span><span class="toc-page">10</span></div>
+<div class="toc-row toc-l2"><span class="toc-title">4.3 Validation Screens</span><span class="toc-dots"></span><span class="toc-page">11</span></div>
+<div class="toc-row toc-l2"><span class="toc-title">4.4 Analysis and Charts</span><span class="toc-dots"></span><span class="toc-page">12</span></div>
+<div class="toc-row toc-l1"><span class="toc-title">5. Results and Discussion</span><span class="toc-dots"></span><span class="toc-page">13</span></div>
+<div class="toc-row toc-l2"><span class="toc-title">5.1 Overall Metrics</span><span class="toc-dots"></span><span class="toc-page">13</span></div>
+<div class="toc-row toc-l2"><span class="toc-title">5.2 Visual Analysis</span><span class="toc-dots"></span><span class="toc-page">13</span></div>
+<div class="toc-row toc-l2"><span class="toc-title">5.3 Summary Tables</span><span class="toc-dots"></span><span class="toc-page">14</span></div>
+<div class="toc-row toc-l2"><span class="toc-title">5.4 Discussion</span><span class="toc-dots"></span><span class="toc-page">14</span></div>
+<div class="toc-row toc-l1"><span class="toc-title">6. Testing and Validation</span><span class="toc-dots"></span><span class="toc-page">16</span></div>
+<div class="toc-row toc-l2"><span class="toc-title">6.1 Test Strategy</span><span class="toc-dots"></span><span class="toc-page">16</span></div>
+<div class="toc-row toc-l2"><span class="toc-title">6.2 Results and Cases</span><span class="toc-dots"></span><span class="toc-page">16</span></div>
+<div class="toc-row toc-l2"><span class="toc-title">6.3 Reproducibility</span><span class="toc-dots"></span><span class="toc-page">17</span></div>
+<div class="toc-row toc-l1"><span class="toc-title">7. Conclusion and Future Scope</span><span class="toc-dots"></span><span class="toc-page">18</span></div>
+<div class="toc-row toc-l2"><span class="toc-title">7.1 Summary of Work</span><span class="toc-dots"></span><span class="toc-page">18</span></div>
+<div class="toc-row toc-l2"><span class="toc-title">7.2 Future Scope</span><span class="toc-dots"></span><span class="toc-page">18</span></div>
+<div class="toc-row toc-l2"><span class="toc-title">7.3 Key Achievements</span><span class="toc-dots"></span><span class="toc-page">18</span></div>
+<div class="toc-row toc-l1"><span class="toc-title">References</span><span class="toc-dots"></span><span class="toc-page">19</span></div>
+<div class="toc-row toc-l1"><span class="toc-title">Appendix: Evidence Index</span><span class="toc-dots"></span><span class="toc-page">19</span></div>
+</section>
+
+<section class="front">
+  <span class="anchor">ANCHABS</span>
+  <h1 class="front-title">Abstract</h1>
+  <p class="lead"><strong>KaryaDrishti</strong> turns simple task records into measurable productivity insight.</p>
+  <p>KaryaDrishti is a menu-driven Python application for recording tasks, tracking completion and understanding productivity patterns. It was built as a capstone project to demonstrate the full lifecycle of a data application: requirements, design, implementation, analysis, testing and documentation.</p>
+  <p>Tasks are stored in a UTF-8 CSV file and managed through add, view, search, update, complete and delete operations. The system validates dates, categories, priorities, statuses and effort values, and it handles malformed rows and missing files without crashing. Pandas cleans the data, derives completion and overdue flags, and calculates completion rate, on-time rate, average turnaround, workload and a weighted productivity score. Matplotlib produces five labelled charts and a self-contained HTML dashboard combines the metrics, insights, charts and summary tables.</p>
+  <table>
+    <caption><span class="tbl-label">Project at a glance</span></caption>
+    <tbody>
+      <tr><td><strong>Project</strong></td><td>KaryaDrishti — task management and productivity analysis</td></tr>
+      <tr><td><strong>Student</strong></td><td>Somendra Mishra · Roll 2601060088 · BCA (AI &amp; DS), Section C</td></tr>
+      <tr><td><strong>Stack</strong></td><td>Python 3.14, CSV, Pandas, Matplotlib, unittest</td></tr>
+      <tr><td><strong>Dataset</strong></td><td>40 tasks, 6 categories, 9 weeks</td></tr>
+      <tr><td><strong>Result</strong></td><td>80.0% completion · 93.8% on-time · score 84.8/100</td></tr>
+      <tr><td><strong>Verification</strong></td><td>39 automated tests passing</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>Keywords:</strong> Python, CSV, Pandas, Matplotlib, task management, productivity analytics, data visualisation, unit testing.</div>
+</section>
+
+<h1 class="chapter"><span class="anchor">ANCHCH1</span><span class="num">1.</span>Introduction</h1>
+
+<h2><span class="anchor">ANCHS11</span>1.1 Background and Problem</h2>
+<p>Personal productivity is the result of small decisions: what to work on, when to start and how much time to reserve. When these decisions are made from memory, important work is easily displaced by urgent but less valuable activity. A task list externalises those decisions; a task list that also records dates, effort and outcomes creates a dataset that can be analysed.</p>
+<p>Most simple task lists stop at storage. They show what is pending but do not explain why work is late, which categories consume the most effort, or whether completion is improving. Tasks are also scattered across notebooks, chat messages and spreadsheets, which causes duplication, no single view of deadlines and no evidence for planning.</p>
+<p>The problem addressed by this project is to provide <strong>one integrated application</strong> that records tasks consistently, stores them in an open format, applies clear priority rules and converts the records into useful productivity metrics and visuals.</p>
+
+<h2><span class="anchor">ANCHS12</span>1.2 Objectives</h2>
+<ol>
+  <li>Build one menu-driven Python application for task management.</li>
+  <li>Provide complete create, read, update, complete and delete operations.</li>
+  <li>Persist records in a readable CSV file with backup and safe writes.</li>
+  <li>Apply consistent category and priority rules, including manual overrides.</li>
+  <li>Validate input and handle expected errors without crashing.</li>
+  <li>Analyse productivity with Pandas and generate written insights.</li>
+  <li>Produce labelled Matplotlib charts and a self-contained HTML dashboard.</li>
+  <li>Verify the application with automated tests and document the evidence.</li>
+</ol>
+
+<h2><span class="anchor">ANCHS13</span>1.3 Scope</h2>
+<p>The project is deliberately a single-user, local-first desktop application. It covers the full data lifecycle from entry to insight while staying easy to run, inspect and evaluate.</p>
+<table>
+<caption><span class="tbl-label">Scope:</span> included and excluded functionality</caption>
+<thead><tr><th style="width:50%">Included</th><th>Excluded</th></tr></thead>
+<tbody>
+<tr><td>Task CRUD, search and filters</td><td>Multi-user accounts and authentication</td></tr>
+<tr><td>CSV persistence with backup</td><td>Cloud synchronisation and mobile apps</td></tr>
+<tr><td>Automatic and manual priority</td><td>Real-time collaboration</td></tr>
+<tr><td>Completion and effort tracking</td><td>Calendar, email or messaging integration</td></tr>
+<tr><td>Pandas metrics and insights</td><td>Predictive machine-learning models</td></tr>
+<tr><td>Matplotlib charts and HTML dashboard</td><td>Interactive web application</td></tr>
+</tbody></table>
+
+<h2><span class="anchor">ANCHS14</span>1.4 Methodology</h2>
+<p>The project followed the five capstone phases. Each phase produced a deliverable that fed the next phase.</p>
+<table>
+<caption><span class="tbl-label">Table 1.1:</span> Phase-wise methodology</caption>
+<thead><tr><th style="width:18%">Phase</th><th>Main activities</th><th style="width:28%">Deliverable</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Design</strong></td><td>Problem, users, data fields, rules, storage and module boundaries.</td><td>Design document and data dictionary.</td></tr>
+<tr><td><strong>2. Implementation</strong></td><td>Task model, CSV storage, CRUD, validation and console interface.</td><td>Working application with sample data.</td></tr>
+<tr><td><strong>3. Analysis</strong></td><td>Clean data with Pandas, calculate metrics and generate charts.</td><td>Metrics, five charts and dashboard.</td></tr>
+<tr><td><strong>4. Testing</strong></td><td>Unit tests, boundaries and invalid-input evidence.</td><td>39 passing tests and traces.</td></tr>
+<tr><td><strong>5. Documentation</strong></td><td>README, screenshots, report and public repository.</td><td>Submission package.</td></tr>
+</tbody></table>
+
+<h2><span class="anchor">ANCHS15</span>1.5 Organisation of the Report</h2>
+<p><strong>Chapter 2</strong> analyses requirements and feasibility. <strong>Chapter 3</strong> presents the architecture, modules and data model. <strong>Chapter 4</strong> describes the implementation with screenshots. <strong>Chapter 5</strong> reports the metrics, charts and discussion. <strong>Chapter 6</strong> documents testing and evidence. <strong>Chapter 7</strong> concludes the work and outlines future scope. References and an evidence index close the report.</p>
+
+<h2><span class="anchor">ANCHS16</span>1.6 Expected Outcomes</h2>
+<ul>
+  <li>A single application that replaces scattered notes with one consistent task record.</li>
+  <li>Clear, testable rules for categories, priority, status and effort.</li>
+  <li>Reproducible productivity metrics, five charts and a self-contained dashboard.</li>
+  <li>Evidence of correctness through automated tests and captured demonstrations.</li>
+</ul>
+
+<h1 class="chapter"><span class="anchor">ANCHCH2</span><span class="num">2.</span>Requirement Analysis</h1>
+
+<h2><span class="anchor">ANCHS21</span>2.1 Existing Systems and Their Limitations</h2>
+<p>Several approaches to task tracking are in common use. Each has strengths, but none gives the combination of simple local storage, consistent rules and custom analysis required here.</p>
+<div><span class="anchor">ANCHT21</span><table><caption><span class="tbl-label">Table 2.1:</span> Limitations of common task-tracking approaches</caption><thead><tr><th style="width:20%">Approach</th><th style="width:34%">Strengths</th><th style="width:46%">Limitations</th></tr></thead><tbody><tr><td>Paper notebook</td><td>Fast, portable, no power needed</td><td>No search, reminders, backup or analysis</td></tr><tr><td>Spreadsheet</td><td>Flexible columns and formulas</td><td>Manual formulas, weak validation, easy to corrupt</td></tr><tr><td>Notes app</td><td>Convenient capture and syncing</td><td>Deadlines and completion tracking are informal</td></tr><tr><td>Task app</td><td>Rich reminders and mobile access</td><td>Closed format, limited custom analysis</td></tr><tr><td>Ad-hoc scripts</td><td>Fully customisable</td><td>Fragile, undocumented and hard to reproduce</td></tr></tbody></table></div>
+<p>The common gap is a small, transparent system that treats the task list as a dataset. KaryaDrishti fills that gap without replacing a full commercial task manager.</p>
+
+<h2><span class="anchor">ANCHS22</span>2.2 Functional Requirements</h2>
+<div><span class="anchor">ANCHT22</span><table><caption><span class="tbl-label">Table 2.2:</span> Functional requirements</caption><thead><tr><th style="width:9%">ID</th><th style="width:31%">Requirement</th><th style="width:60%">Acceptance condition</th></tr></thead><tbody><tr><td>FR-01</td><td>Add a task</td><td>A valid task is saved with a unique ID and listed</td></tr><tr><td>FR-02</td><td>Generate IDs</td><td>IDs follow T0001, T0002, ...</td></tr><tr><td>FR-03</td><td>Validate input</td><td>Invalid values are rejected with a clear message</td></tr><tr><td>FR-04</td><td>Assign priority</td><td>Automatic rule or an explicit manual choice</td></tr><tr><td>FR-05</td><td>View and search</td><td>Keyword, status, category, priority and overdue filters</td></tr><tr><td>FR-06</td><td>Update a task</td><td>Selected fields change and persist</td></tr><tr><td>FR-07</td><td>Mark complete</td><td>Status, completion date and actual minutes are stored</td></tr><tr><td>FR-08</td><td>Delete a task</td><td>The task is removed after confirmation</td></tr><tr><td>FR-09</td><td>Persist to CSV</td><td>Every change survives a restart</td></tr><tr><td>FR-10</td><td>Analyse and report</td><td>Metrics, five charts and a dashboard are produced</td></tr></tbody></table></div>
+
+<div class="keep">
+<h2><span class="anchor">ANCHS23</span>2.3 Non-Functional Requirements</h2>
+<div><span class="anchor">ANCHT23</span><table><caption><span class="tbl-label">Table 2.3:</span> Non-functional requirements</caption><thead><tr><th style="width:10%">ID</th><th style="width:20%">Quality</th><th style="width:70%">Requirement</th></tr></thead><tbody><tr><td>NFR-01</td><td>Usability</td><td>Main flows are reachable from the numbered menu</td></tr><tr><td>NFR-02</td><td>Reliability</td><td>A failed write never leaves a partial CSV</td></tr><tr><td>NFR-03</td><td>Data integrity</td><td>Every saved record is validated first</td></tr><tr><td>NFR-04</td><td>Portability</td><td>Runs on Windows, macOS and Linux with Python 3.10+</td></tr><tr><td>NFR-05</td><td>Performance</td><td>40 records load and analyse in under two seconds</td></tr><tr><td>NFR-06</td><td>Maintainability</td><td>Single-responsibility modules with type hints</td></tr><tr><td>NFR-07</td><td>Testability</td><td>Core logic runs without the interactive menu</td></tr><tr><td>NFR-08</td><td>Privacy</td><td>Data stays local; nothing is transmitted</td></tr></tbody></table></div>
+</div>
+
+<h2><span class="anchor">ANCHS24</span>2.4 Platform Requirements</h2>
+<div><span class="anchor">ANCHT24</span><table><caption><span class="tbl-label">Table 2.4:</span> Platform requirements</caption><thead><tr><th style="width:24%">Component</th><th style="width:46%">Minimum</th><th style="width:30%">Used here</th></tr></thead><tbody><tr><td>Operating system</td><td>Windows 10, macOS 12 or modern Linux</td><td>Windows 11</td></tr><tr><td>Python</td><td>3.10 or newer</td><td>3.14.7</td></tr><tr><td>Pandas</td><td>1.5 or newer</td><td>3.0.6</td></tr><tr><td>Matplotlib</td><td>3.6 or newer</td><td>3.11.2</td></tr><tr><td>Memory</td><td>4 GB RAM</td><td>16 GB RAM</td></tr><tr><td>Disk space</td><td>100 MB free</td><td>Under 50 MB</td></tr></tbody></table></div>
+
+<h1 class="chapter"><span class="anchor">ANCHCH3</span><span class="num">3.</span>System Design</h1>
+
+<h2><span class="anchor">ANCHS31</span>3.1 Architecture</h2>
+<p>KaryaDrishti uses a layered design. The presentation layer collects input and formats output; the application layer enforces task rules; the analysis layer converts records into metrics; and the storage layer owns all file access.</p>
+<div class="arch">
+  <span class="anchor">ANCHF31</span>
+  <div class="arch-layer"><div class="arch-name">Presentation layer</div><div class="arch-files">main.py · cli.py · display.py</div></div>
+  <div class="arch-arrow">&#9660;</div>
+  <div class="arch-layer alt"><div class="arch-name">Application layer</div><div class="arch-files">task_manager.py · models.py · exceptions.py</div></div>
+  <div class="arch-arrow">&#9660;</div>
+  <div class="arch-layer"><div class="arch-name">Analysis and reporting layer</div><div class="arch-files">analytics.py · charts.py · reports.py</div></div>
+  <div class="arch-arrow">&#9660;</div>
+  <div class="arch-layer data"><div class="arch-name">Storage layer</div><div class="arch-files">storage.py · data/tasks.csv · data/sample_tasks.csv</div></div>
+</div>
+<p class="small center">Figure 3.1: Layered architecture. Each layer depends only on the layer below it.</p>
+<p>The menu never edits CSV rows directly. It calls task-manager methods, which validate the complete task and then ask storage to save the collection. The analyser reads the same file, so analysis always reflects the saved state.</p>
+
+<h2><span class="anchor">ANCHS32</span>3.2 Modules</h2>
+<div><span class="anchor">ANCHT31</span><table><caption><span class="tbl-label">Table 3.1:</span> Module responsibilities</caption><thead><tr><th style="width:18%">Module</th><th style="width:40%">Responsibility</th><th style="width:42%">Key functions or classes</th></tr></thead><tbody><tr><td>config.py</td><td>Paths, categories, priorities, statuses and fields</td><td>Constants</td></tr><tr><td>models.py</td><td>Task dataclass, parsing, validation and priority</td><td>Task, auto_priority, validate_task</td></tr><tr><td>storage.py</td><td>CSV loading, atomic saving, backup, bad rows</td><td>CSVStorage.load, CSVStorage.save</td></tr><tr><td>task_manager.py</td><td>CRUD, search, filters and persistence</td><td>add_task, update_task, mark_completed, delete_task</td></tr><tr><td>analytics.py</td><td>Pandas metrics, summaries and insights</td><td>ProductivityAnalyzer</td></tr><tr><td>charts.py</td><td>Five Matplotlib charts</td><td>ChartGenerator.generate_all</td></tr><tr><td>reports.py</td><td>Text reports and HTML dashboard</td><td>write_summary, write_insights, write_dashboard</td></tr><tr><td>cli.py</td><td>Menu, prompts, flags and demo orchestration</td><td>ProductivityCLI.run</td></tr></tbody></table></div>
+
+<h2><span class="anchor">ANCHS33</span>3.3 Data Model</h2>
+<p>A single <code>Task</code> entity holds descriptive, scheduling, effort and state fields. The CSV file mirrors the dataclass exactly.</p>
+<div><span class="anchor">ANCHT32</span><table><caption><span class="tbl-label">Table 3.2:</span> Task data dictionary</caption><thead><tr><th style="width:24%">Field</th><th style="width:12%">Type</th><th style="width:64%">Rule</th></tr></thead><tbody><tr><td>task_id</td><td>Text</td><td>Unique identifier such as T0001</td></tr><tr><td>title</td><td>Text</td><td>Required, 1&ndash;100 characters</td></tr><tr><td>category</td><td>Text</td><td>Work, Study, Health, Personal, Finance or Other</td></tr><tr><td>priority</td><td>Text</td><td>High, Medium or Low</td></tr><tr><td>priority_mode</td><td>Text</td><td>auto or manual</td></tr><tr><td>status</td><td>Text</td><td>Pending, In Progress or Completed</td></tr><tr><td>created_date / due_date</td><td>Date</td><td>YYYY-MM-DD; due date not before created date</td></tr><tr><td>completed_date</td><td>Date</td><td>Required when status is Completed</td></tr><tr><td>estimated / actual minutes</td><td>Integer</td><td>1&ndash;1440</td></tr></tbody></table></div>
+
+<div class="keep">
+<h2><span class="anchor">ANCHS34</span>3.4 Priority and Storage</h2>
+<p>Priority is derived from the days between today and the due date. The rule is deterministic and easy to test at the boundaries.</p>
+<table>
+<caption><span class="tbl-label">Table 3.3:</span> Automatic priority rules</caption>
+<thead><tr><th style="width:36%">Days until due date</th><th style="width:16%">Priority</th><th>Typical situation</th></tr></thead>
+<tbody>
+<tr><td>2 or fewer (including overdue)</td><td><strong>High</strong></td><td>Due today, tomorrow or already late</td></tr>
+<tr><td>3 to 7</td><td><strong>Medium</strong></td><td>Due later this week</td></tr>
+<tr><td>8 or more</td><td><strong>Low</strong></td><td>Planned for a later week</td></tr>
+</tbody></table>
+<p>Writes are atomic. The storage layer validates every task, copies the previous file to a backup, writes to a temporary file and then replaces the original with <code>os.replace</code>. If a write fails, the previous data remains intact.</p>
+<div class="code">temp_path = self.path.with_name(f&quot;{self.path.name}.tmp&quot;)
+with temp_path.open(&quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as handle:
+    writer = csv.DictWriter(handle, fieldnames=CSV_FIELDS)
+    writer.writeheader()
+    for task in tasks:
+        writer.writerow(task.to_dict())
+os.replace(temp_path, self.path)</div>
+<p>On load each row is converted and validated. A malformed row is skipped with a warning rather than stopping the application, so one bad date never hides the remaining records.</p>
+</div>
+
+<h1 class="chapter"><span class="anchor">ANCHCH4</span><span class="num">4.</span>Implementation</h1>
+
+<h2><span class="anchor">ANCHS41</span>4.1 Technology and Structure</h2>
+<div><span class="anchor">ANCHT41</span><table><caption><span class="tbl-label">Table 4.1:</span> Technology stack</caption><thead><tr><th style="width:18%">Layer</th><th style="width:26%">Technology</th><th style="width:56%">Why it was selected</th></tr></thead><tbody><tr><td>Language</td><td>Python 3.14.7</td><td>Readable, available and well suited to data work</td></tr><tr><td>Storage</td><td>CSV and the csv module</td><td>Transparent, portable and readable by Pandas</td></tr><tr><td>Analysis</td><td>Pandas 3.0.6</td><td>Grouping, date handling and aggregation</td></tr><tr><td>Charts</td><td>Matplotlib 3.11.2</td><td>Reliable static charts with full labelling</td></tr><tr><td>Dashboard</td><td>HTML and CSS</td><td>Self-contained output for any browser</td></tr><tr><td>Testing</td><td>unittest</td><td>Built into Python; no extra dependency</td></tr></tbody></table></div>
+<p>The repository is organised by responsibility. The entry point is small and the logic lives in modules that the tests import directly.</p>
+<div class="code">python-productivity-capstone/
+  main.py                  single entry point
+  src/
+    config.py              paths and fixed vocabularies
+    models.py              Task model and validation
+    storage.py             CSV load and atomic save
+    task_manager.py        CRUD, search and filters
+    analytics.py           Pandas metrics and insights
+    charts.py              five Matplotlib charts
+    reports.py             text reports and HTML dashboard
+    cli.py                 menu and command-line flags
+  data/  charts/  reports/  evidence/  tests/  docs/</div>
+
+<h2><span class="anchor">ANCHS42</span>4.2 Task Management Screens</h2>
+<p>The main menu is the single entry point. It shows the record count and the status split before the user chooses an option.</p>
+<figure><span class="anchor">ANCHF41</span><img src="file:///C:/Users/somen/OneDrive/Documents/Default%20Project/python-productivity-capstone/docs/report_assets_condensed/menu.png" style="width:60%;"><figcaption><span class="fig-label">Figure 4.1:</span> Main menu of KaryaDrishti</figcaption></figure>
+<p>The task table is sorted by due date and then priority, showing identifier, title, category, priority, status, dates and effort at a glance.</p>
+<figure><span class="anchor">ANCHF42</span><img src="file:///C:/Users/somen/OneDrive/Documents/Default%20Project/python-productivity-capstone/docs/report_assets_condensed/task_table.png" style="width:64%;"><figcaption><span class="fig-label">Figure 4.2:</span> Task list with sample records</figcaption></figure>
+
+<h2><span class="anchor">ANCHS43</span>4.3 Validation Screens</h2>
+<p>Adding a task collects a title, description, category, optional manual priority, dates, estimate, tags and status. Pressing Enter accepts each default.</p>
+<figure><span class="anchor">ANCHF43</span><img src="file:///C:/Users/somen/OneDrive/Documents/Default%20Project/python-productivity-capstone/docs/report_assets_condensed/add_task.png" style="width:60%;"><figcaption><span class="fig-label">Figure 4.3:</span> Adding a task with automatic priority</figcaption></figure>
+<p>Invalid input is rejected before anything is saved. The following capture shows the messages produced by the validation demonstration.</p>
+<figure><span class="anchor">ANCHF44</span><img src="file:///C:/Users/somen/OneDrive/Documents/Default%20Project/python-productivity-capstone/docs/report_assets_condensed/validation.png" style="width:64%;"><figcaption><span class="fig-label">Figure 4.4:</span> Validation and exception handling</figcaption></figure>
+
+<h2><span class="anchor">ANCHS44</span>4.4 Analysis and Charts</h2>
+<p>The analyser uses Pandas boolean masks so the calculations stay readable and avoid row-by-row loops. Completion, overdue and on-time flags are derived once and then reused by every summary. Five Matplotlib charts answer five different questions: weekly trend, category mix, status by priority, completion rate by category and workload. All charts are written to <code>charts/</code> and embedded in the dashboard.</p>
+<table>
+<caption><span class="tbl-label">Table 4.2:</span> Fields and measures derived by the analyser</caption>
+<thead><tr><th style="width:30%">Derived field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>completed flag</td><td>True when the status is Completed</td></tr>
+<tr><td>overdue flag</td><td>True when the due date has passed and the task is open</td></tr>
+<tr><td>on-time flag</td><td>True when completion date is on or before the due date</td></tr>
+<tr><td>turnaround</td><td>Days between the created and completed dates</td></tr>
+<tr><td>weekly trend</td><td>Created and completed counts grouped by week</td></tr>
+<tr><td>productivity score</td><td>Weighted blend of completion, on-time and overdue control</td></tr>
+</tbody></table>
+
+<h1 class="chapter"><span class="anchor">ANCHCH5</span><span class="num">5.</span>Results and Discussion</h1>
+
+<h2><span class="anchor">ANCHS51</span>5.1 Overall Metrics</h2>
+<p>The deterministic dataset contains 40 tasks across six categories and nine weeks. The application reports the following results.</p>
+<div class="kpi-grid">
+  <div class="kpi"><div class="label">Completion</div><div class="value">80.0%</div><div class="sub">32 of 40 tasks</div></div>
+  <div class="kpi"><div class="label">On time</div><div class="value">93.8%</div><div class="sub">30 of 32 completed</div></div>
+  <div class="kpi"><div class="label">Overdue</div><div class="value">8</div><div class="sub">20.0% of tasks</div></div>
+  <div class="kpi"><div class="label">Score</div><div class="value">84.8</div><div class="sub">out of 100</div></div>
+</div>
+<div><span class="anchor">ANCHT51</span><table><caption><span class="tbl-label">Table 5.1:</span> Overall productivity metrics</caption><thead><tr><th style="width:30%">Metric</th><th style="width:22%">Value</th><th style="width:48%">Notes</th></tr></thead><tbody><tr><td>Total tasks</td><td>40</td><td>Six categories, nine weeks</td></tr><tr><td>Completed</td><td>32</td><td>80.0% completion rate</td></tr><tr><td>Pending / in progress</td><td>5 / 3</td><td>Open work at the end of the period</td></tr><tr><td>On-time rate</td><td>93.8%</td><td>30 of 32 completions on or before the due date</td></tr><tr><td>Overdue tasks</td><td>8</td><td>20.0% of all tasks</td></tr><tr><td>Average turnaround</td><td>1.4 days</td><td>Created date to completion date</td></tr><tr><td>Estimated workload</td><td>44.6 hours</td><td>Sum of estimated minutes</td></tr><tr><td>Actual workload</td><td>36.5 hours</td><td>Sum of actual minutes on completed tasks</td></tr><tr><td>Productivity score</td><td>84.8 / 100</td><td>45% completion, 35% on-time, 20% overdue control</td></tr></tbody></table></div>
+
+<h2><span class="anchor">ANCHS52</span>5.2 Visual Analysis</h2>
+<p>The trend chart compares tasks created with tasks completed in each week. A persistent gap indicates that work arrives faster than it is finished.</p>
+<figure><span class="anchor">ANCHF45</span><img src="file:///C:/Users/somen/OneDrive/Documents/Default%20Project/python-productivity-capstone/docs/report_assets_condensed/chart_completion_trend.png" style="width:70%;"><figcaption><span class="fig-label">Figure 4.5:</span> Weekly task creation and completion trend</figcaption></figure>
+<p>The category chart shows where workload is concentrated. The five active categories each contain eight tasks, which makes comparisons fair.</p>
+<figure><span class="anchor">ANCHF46</span><img src="file:///C:/Users/somen/OneDrive/Documents/Default%20Project/python-productivity-capstone/docs/report_assets_condensed/chart_category_distribution.png" style="width:62%;"><figcaption><span class="fig-label">Figure 4.6:</span> Task distribution by category</figcaption></figure>
+
+<h2><span class="anchor">ANCHS53</span>5.3 Summary Tables</h2>
+<p>Priority and category summaries show whether high-priority work is actually completed and which categories carry the largest effort.</p>
+<div><span class="anchor">ANCHT52</span><table><caption><span class="tbl-label">Table 5.2:</span> Category summary</caption><thead><tr><th style="width:18%">Category</th><th style="width:11%">Total</th><th style="width:10%">Done</th><th style="width:12%">Rate</th><th style="width:12%">On time</th><th style="width:11%">Overdue</th><th style="width:13%">Est. h</th><th style="width:13%">Actual h</th></tr></thead><tbody><tr><td>Work</td><td>8</td><td>6</td><td>75.0%</td><td>100.0%</td><td>2</td><td>8.9</td><td>5.7</td></tr><tr><td>Study</td><td>8</td><td>6</td><td>75.0%</td><td>83.3%</td><td>2</td><td>8.9</td><td>7.2</td></tr><tr><td>Health</td><td>8</td><td>6</td><td>75.0%</td><td>100.0%</td><td>2</td><td>8.9</td><td>6.8</td></tr><tr><td>Personal</td><td>8</td><td>6</td><td>75.0%</td><td>100.0%</td><td>2</td><td>8.9</td><td>7.3</td></tr><tr><td>Finance</td><td>8</td><td>8</td><td>100.0%</td><td>87.5%</td><td>0</td><td>8.9</td><td>9.4</td></tr></tbody></table></div>
+<div><span class="anchor">ANCHT53</span><table><caption><span class="tbl-label">Table 5.3:</span> Priority summary</caption><thead><tr><th style="width:18%">Priority</th><th style="width:14%">Total</th><th style="width:16%">Pending</th><th style="width:18%">In progress</th><th style="width:18%">Completed</th><th style="width:16%">Rate</th></tr></thead><tbody><tr><td>High</td><td>8</td><td>0</td><td>0</td><td>8</td><td>100.0%</td></tr><tr><td>Medium</td><td>16</td><td>0</td><td>3</td><td>13</td><td>81.2%</td></tr><tr><td>Low</td><td>16</td><td>5</td><td>0</td><td>11</td><td>68.8%</td></tr></tbody></table></div>
+
+<h2><span class="anchor">ANCHS54</span>5.4 Discussion</h2>
+<p>Completion is strong at 80.0% and the on-time rate is high at 93.8%, but eight overdue tasks and a gap between created and completed work show that capacity is uneven. High-priority tasks were completed in every case, while low-priority tasks account for all five pending items. Finance has the highest completion rate but also the largest actual effort, which suggests that effort and completion are not the same as priority.</p>
+<p>The productivity score of 84.8/100 combines completion (45%), on-time performance (35%) and overdue control (20%). The weights are explicit in the code, so the score can be explained and tuned without reverse-engineering a formula.</p>
+<figure><span class="anchor">ANCHF47</span><img src="file:///C:/Users/somen/OneDrive/Documents/Default%20Project/python-productivity-capstone/docs/report_assets_condensed/chart_priority_status.png" style="width:60%;"><figcaption><span class="fig-label">Figure 4.7:</span> Task status by priority</figcaption></figure>
+<figure><span class="anchor">ANCHF48</span><img src="file:///C:/Users/somen/OneDrive/Documents/Default%20Project/python-productivity-capstone/docs/report_assets_condensed/chart_completion_rate_by_category.png" style="width:60%;"><figcaption><span class="fig-label">Figure 4.8:</span> Completion rate by category</figcaption></figure>
+<figure><span class="anchor">ANCHF49</span><img src="file:///C:/Users/somen/OneDrive/Documents/Default%20Project/python-productivity-capstone/docs/report_assets_condensed/chart_workload_by_category.png" style="width:60%;"><figcaption><span class="fig-label">Figure 4.9:</span> Estimated versus actual workload</figcaption></figure>
+
+<h1 class="chapter"><span class="anchor">ANCHCH6</span><span class="num">6.</span>Testing and Validation</h1>
+
+<h2><span class="anchor">ANCHS61</span>6.1 Test Strategy</h2>
+<p>Testing combines 39 automated unit tests with scripted demonstrations and manual menu checks. Automated tests cover models, storage, the task manager and analytics; the menu layer is verified through the captured demonstrations.</p>
+<div><span class="anchor">ANCHT61</span><table><caption><span class="tbl-label">Table 6.1:</span> Test coverage by module</caption><thead><tr><th style="width:24%">Module</th><th style="width:14%">Tests</th><th style="width:62%">Focus</th></tr></thead><tbody><tr><td>models</td><td>12</td><td>Parsing, validation, priority and boundaries</td></tr><tr><td>storage</td><td>7</td><td>Round trips, backup, bad rows, missing files</td></tr><tr><td>task_manager</td><td>12</td><td>CRUD, search, filters and persistence</td></tr><tr><td>analytics</td><td>8</td><td>Metrics, summaries, insights, charts and reports</td></tr><tr><td>Total</td><td>39</td><td>All passing</td></tr></tbody></table></div>
+
+<h2><span class="anchor">ANCHS62</span>6.2 Results and Cases</h2>
+<p>The full suite runs in about 1.2 seconds and ends with <strong>OK</strong>. The captured output is shown below.</p>
+<figure><span class="anchor">ANCHF61</span><img src="file:///C:/Users/somen/OneDrive/Documents/Default%20Project/python-productivity-capstone/docs/report_assets_condensed/tests.png" style="width:72%;"><figcaption><span class="fig-label">Figure 6.1:</span> Automated test results</figcaption></figure>
+<div><span class="anchor">ANCHT62</span><table><caption><span class="tbl-label">Table 6.2:</span> Selected test cases</caption><thead><tr><th style="width:18%">Area</th><th style="width:42%">Case</th><th style="width:40%">Expected result</th></tr></thead><tbody><tr><td>Add task</td><td>Valid task with date and estimate</td><td>Saved with a new ID</td></tr><tr><td>Validation</td><td>Empty title</td><td>Rejected: title cannot be empty</td></tr><tr><td>Validation</td><td>Invalid calendar date</td><td>Rejected with a clear message</td></tr><tr><td>Validation</td><td>Estimate outside 1&ndash;1440</td><td>Rejected at both boundaries</td></tr><tr><td>Priority</td><td>Due in 0, 2, 3, 7 and 8 days</td><td>High, Medium and Low as specified</td></tr><tr><td>Storage</td><td>Malformed CSV row</td><td>Row skipped, remaining rows load</td></tr><tr><td>Storage</td><td>Save failure</td><td>Previous file stays intact</td></tr><tr><td>Analytics</td><td>Empty dataset</td><td>Metrics and charts are safe</td></tr></tbody></table></div>
+<p>The reliability measures include atomic writes, a backup before overwrite, validation of every record, custom exceptions with friendly messages, logging to <code>logs/app.log</code> and test isolation with temporary directories.</p>
+
+<h2><span class="anchor">ANCHS63</span>6.3 Reproducibility</h2>
+<p>The same evidence can be regenerated from a clean clone. The sample loader writes the 40 deterministic records, the analyser rebuilds the charts and reports, and the test runner repeats the suite.</p>
+<div class="code">python main.py --seed       # load the 40 deterministic tasks
+python main.py --analyze    # metrics, charts and dashboard
+python main.py --validate-demo
+python main.py --test</div>
+
+<h1 class="chapter"><span class="anchor">ANCHCH7</span><span class="num">7.</span>Conclusion and Future Scope</h1>
+
+<h2><span class="anchor">ANCHS71</span>7.1 Summary of Work</h2>
+<p>KaryaDrishti meets the capstone requirements in one integrated application. It manages tasks, stores records in CSV, validates input, handles expected errors, analyses productivity with Pandas and generates labelled visual insights with Matplotlib. On the sample dataset it reports an 80.0% completion rate, a 93.8% on-time rate and a productivity score of 84.8/100.</p>
+<p>The project demonstrates a complete data lifecycle: a clear data model, safe storage, rule-based behaviour, reproducible analysis and evidence-backed testing. Because the sample data is deterministic, the same records, metrics and charts can be regenerated from a clean clone.</p>
+
+<h2><span class="anchor">ANCHS72</span>7.2 Future Scope</h2>
+<table>
+<caption><span class="tbl-label">Table 7.1:</span> Future enhancements</caption>
+<thead><tr><th style="width:26%">Enhancement</th><th>Benefit</th></tr></thead>
+<tbody>
+<tr><td>SQLite storage</td><td>Faster queries and safer concurrent access for larger datasets</td></tr>
+<tr><td>Interactive dashboard</td><td>Filtering and drill-down without regenerating reports</td></tr>
+<tr><td>Recurring tasks</td><td>Automatic creation of repeating work</td></tr>
+<tr><td>Reminders</td><td>Desktop notifications for near-term deadlines</td></tr>
+<tr><td>Trend forecasting</td><td>Simple projections of completion and workload</td></tr>
+</tbody></table>
+<p>These enhancements extend the same architecture without changing the core rules, which keeps the application easy to explain, test and maintain.</p>
+
+<h2><span class="anchor">ANCHS73</span>7.3 Key Achievements</h2>
+<ul>
+  <li>One tested application replaces scattered notes with a single task record.</li>
+  <li>Safe CSV storage keeps data readable and recoverable after a failed write.</li>
+  <li>Pandas metrics, five charts and a dashboard turn records into decisions.</li>
+  <li>39 automated tests and captured traces make the results reproducible.</li>
+</ul>
+
+<h1 class="chapter"><span class="anchor">ANCHREF</span>References</h1>
+<ol class="small">
+  <li>Python Software Foundation. <em>The Python Tutorial</em>. https://docs.python.org/3/tutorial/</li>
+  <li>Python Software Foundation. <em>csv — CSV File Reading and Writing</em>. https://docs.python.org/3/library/csv.html</li>
+  <li>Pandas Development Team. <em>Pandas User Guide</em>. https://pandas.pydata.org/docs/user_guide/</li>
+  <li>Matplotlib Development Team. <em>Matplotlib Documentation</em>. https://matplotlib.org/stable/</li>
+  <li>Python Software Foundation. <em>unittest — Unit Testing Framework</em>. https://docs.python.org/3/library/unittest.html</li>
+  <li>Project repository. https://github.com/Somendra-Mishra/python-productivity-capstone</li>
+</ol>
+
+<h2 style="margin-top:6mm"><span class="anchor">ANCHAPP</span>Appendix: Evidence Index</h2>
+<p>The repository contains the source code, sample data, generated charts, reports, screenshots and captured console traces.</p>
+<div><span class="anchor">ANCHTA1</span><table><caption><span class="tbl-label">Table A.1:</span> Evidence and deliverable index</caption><thead><tr><th style="width:26%">Deliverable</th><th style="width:36%">Location</th><th style="width:38%">Purpose</th></tr></thead><tbody><tr><td>Application source</td><td>main.py, src/</td><td>Complete implementation</td></tr><tr><td>Sample data</td><td>data/sample_tasks.csv</td><td>Reproducible 40-record dataset</td></tr><tr><td>Charts</td><td>charts/</td><td>Five labelled PNG charts</td></tr><tr><td>Reports</td><td>reports/</td><td>Summary, insights, dashboard</td></tr><tr><td>Screenshots</td><td>docs/screenshots/</td><td>Menu, table, add, analysis, validation, tests</td></tr><tr><td>Automated tests</td><td>tests/</td><td>39 unit tests</td></tr><tr><td>Console traces</td><td>evidence/</td><td>Captured demo and test output</td></tr><tr><td>Design and tests</td><td>docs/PLAN.md, docs/TEST_CASES.md</td><td>Design document and test matrix</td></tr></tbody></table></div>
+<p class="small">Reproducibility: from a clean clone run <code>python main.py --seed</code>, then <code>python main.py --analyze</code>. The same 40 records, metrics and charts are produced. Run <code>python main.py --test</code> to confirm the 39 tests.</p>
+<p class="small center" style="margin-top:8mm">— End of report —</p>
+</body></html>

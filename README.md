@@ -1,4 +1,4 @@
-# Python Productivity Management System
+# KaryaDrishti
 
 **Capstone Project — Task Management, Productivity Analysis and Visual Insights**
 
@@ -251,8 +251,8 @@ python-productivity-capstone/
 │   ├── PLAN.md                     # Phase 1 design
 │   ├── REPORT.md                   # Phase 5 report
 │   ├── TEST_CASES.md               # test matrix
-│   ├── Capstone_Report.html
-│   ├── Capstone_Report.pdf
+│   ├── condensed_report.html
+│   ├── KaryaDrishti_Report.pdf
 │   ├── evidence_html/
 │   └── screenshots/
 ├── scripts/
@@ -370,7 +370,7 @@ Captured test output: `evidence/test_output.txt`
 |---|---|
 | Phase 1 design | `docs/PLAN.md` |
 | Final report | `docs/REPORT.md` |
-| PDF report | `docs/Capstone_Report.pdf` |
+| PDF report | `docs/KaryaDrishti_Report.pdf` |
 | Test matrix | `docs/TEST_CASES.md` |
 | Screenshots | `docs/screenshots/` |
 | CLI output traces | `evidence/` |

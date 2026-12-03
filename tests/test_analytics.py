@@ -165,7 +165,7 @@ class AnalyticsTests(unittest.TestCase):
                 reports["summary"].read_text(encoding="utf-8"),
             )
             dashboard = reports["dashboard"].read_text(encoding="utf-8")
-            self.assertIn("Python Productivity Management System", dashboard)
+            self.assertIn("KaryaDrishti", dashboard)
             self.assertIn("data:image/png;base64", dashboard)
 
     def test_empty_charts_are_generated_without_crashing(self):

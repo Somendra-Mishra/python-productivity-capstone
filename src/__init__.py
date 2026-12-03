@@ -1,3 +1,3 @@
-"""Python Productivity Management System package."""
+"""KaryaDrishti package."""
 
 __version__ = "1.0.0"

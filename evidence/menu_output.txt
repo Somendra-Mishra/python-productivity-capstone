@@ -1,6 +1,6 @@
 ﻿
 ==============================================================================
-  Python Productivity Management System v1.0.0
+  KaryaDrishti v1.0.0
   Somendra Mishra | Roll 2601060088 | BCA (AI & DS) - Section C
   https://github.com/Somendra-Mishra
 ==============================================================================

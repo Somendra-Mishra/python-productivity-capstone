@@ -1,4 +1,4 @@
-# Python Productivity Management System
+# KaryaDrishti
 
 ## Capstone Project Report
 
@@ -13,7 +13,7 @@
 
 ## Abstract
 
-The Python Productivity Management System is a single application for recording tasks, tracking completion and understanding productivity patterns. It uses a menu-driven command-line interface, CSV file storage, Pandas for analysis and Matplotlib for visualisations. The system supports task creation, search, update, completion and deletion, with validation and exception handling for invalid inputs. A deterministic sample of 40 tasks is included for demonstration. The current analysis shows an 80.0% completion rate, a 93.8% on-time rate, eight overdue tasks and a productivity score of 84.8 out of 100. Five labelled charts and a self-contained HTML dashboard present the results. The project includes 39 automated tests, captured output traces, screenshots and a short report.
+The KaryaDrishti is a single application for recording tasks, tracking completion and understanding productivity patterns. It uses a menu-driven command-line interface, CSV file storage, Pandas for analysis and Matplotlib for visualisations. The system supports task creation, search, update, completion and deletion, with validation and exception handling for invalid inputs. A deterministic sample of 40 tasks is included for demonstration. The current analysis shows an 80.0% completion rate, a 93.8% on-time rate, eight overdue tasks and a productivity score of 84.8 out of 100. Five labelled charts and a self-contained HTML dashboard present the results. The project includes 39 automated tests, captured output traces, screenshots and a short report.
 
 ---
 
@@ -303,7 +303,7 @@ The productivity score is useful as a single summary, but it should not replace 
 
 ## 9. Conclusion
 
-The Python Productivity Management System meets the capstone requirements in one integrated application. It manages tasks, stores records in CSV, validates input, handles errors, analyses productivity with Pandas and generates labelled visual insights with Matplotlib. The sample run demonstrates an 80.0% completion rate, a 93.8% on-time rate and a productivity score of 84.8/100. The project includes automated tests, sample records, screenshots, charts, output traces and documentation, making the results reproducible and easy to demonstrate.
+The KaryaDrishti meets the capstone requirements in one integrated application. It manages tasks, stores records in CSV, validates input, handles errors, analyses productivity with Pandas and generates labelled visual insights with Matplotlib. The sample run demonstrates an 80.0% completion rate, a 93.8% on-time rate and a productivity score of 84.8/100. The project includes automated tests, sample records, screenshots, charts, output traces and documentation, making the results reproducible and easy to demonstrate.
 
 ---
 
